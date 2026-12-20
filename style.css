@@ -1025,3 +1025,190 @@ footer .social3d b {color:#e2cb91}
   .siteHeader.pageHeader .logo {width:auto;flex:0 0 auto;justify-content:flex-start}
   .siteHeader.pageHeader .pageActions {flex:0 0 auto}
 }
+
+/* Complete the Christmas palette across editorial, shop, wellness and utility routes. */
+:root {
+  --ink:#234433;
+  --cream:#f7f2e9;
+  --line:#d5c8a9;
+  --holiday-pine:#244436;
+  --holiday-pine-deep:#173729;
+  --holiday-berry:#8a3f39;
+  --holiday-gold:#c9a75e;
+  --holiday-cream:#f7f2e9;
+  --holiday-sage:#e5ebdf;
+}
+body {background:var(--holiday-cream);color:var(--holiday-pine)}
+.loader {background:var(--holiday-pine-deep);color:#fff8ec}
+.loaderLine {background:#66806b}
+.loaderLine i {background:#d8bd79}
+.loader small {color:#d7c9a8}
+main {background-color:var(--holiday-cream)}
+button,a {color:inherit}
+.btn,.btn.dark,.btn:not(.light) {background:var(--holiday-pine);color:#fffaf0}
+.btn:hover,.btn.dark:hover,.btn:not(.light):hover {background:var(--holiday-pine-deep)}
+.textLink,.view,.storyRead,.journalRead,.journalAllLink,.backToJournal,.scentBackLink {border-color:#b79c63;color:var(--holiday-pine)}
+.textLink:hover,.view:hover,.storyRead:hover,.journalRead:hover,.journalAllLink:hover {color:var(--holiday-berry)}
+.siteHeader,.siteHeader.pageHeader {border-color:rgba(201,167,94,.55)}
+.siteHeader nav a:hover,.siteHeader nav a:focus-visible {background:#e5ebdf;color:var(--holiday-pine)}
+.pageMobileMenu,.mobileMenu {background:var(--holiday-pine-deep);color:#fff8ec}
+.innerPage {position:relative;isolation:isolate;background:linear-gradient(155deg,#f7f2e9 0%,#fbf8f1 48%,#edf0e6 100%)}
+.innerPage h1,.innerPage h2,.productPageCopy h1,.scentOptionsIntro h1,.journalArticlePage h1 {color:var(--holiday-pine)}
+.innerPage > .eyebrow,.productPageCopy > .eyebrow,.journalArticlePage > .eyebrow,.scentOptionCopy .eyebrow {color:var(--holiday-berry)}
+.innerIntro,.productLead,.pageFeature p,.articleIntro,.articleBody {color:#625f50}
+.pageFeature {background:#e8ecdf;border:1px solid #d6c59b;border-right:0}
+.pageFeature h2 {color:var(--holiday-pine)}
+.innerGrid .productImg,.productPageImage,.articleImage,.wellnessPageHeroImage {border:1px solid rgba(201,167,94,.45)}
+.innerGrid .cardInfo h3,.innerGrid .cardInfo strong {color:var(--holiday-pine)}
+.productPage {position:relative;isolation:isolate;background:linear-gradient(120deg,#f7f2e9,#e7ecdf)}
+.productPageCopy h2,.productPageCopy .productPrice {color:var(--holiday-pine)}
+.longStory {border-top-color:#d5c8a9}
+.innerJournalGrid article,.journalGrid article {color:var(--holiday-pine)}
+.journalGrid article > span {color:var(--holiday-berry)}
+.journalGrid article h3 a:hover {color:var(--holiday-berry)}
+.scentOptionsPage {position:relative;isolation:isolate;background:linear-gradient(180deg,#f7f2e9,#e7ecdf)}
+.scentOption {background:#f8f5ec;border-color:#d7c69c}
+.scentOptionImage {background:#e5eadf}
+.scentOptionCopy h2,.scentOptionPurchase strong {color:var(--holiday-pine)}
+.wellnessLandingPage {background:var(--holiday-cream)}
+.wellnessPageHero {background:linear-gradient(125deg,#edf0e6,#f7f2e9 68%,#eee6d7)}
+.wellnessPageHeroCopy h1,.wellnessPageManifesto h2,.wellnessPillars h3,.teaFeatureCopy h2,.teaRitualSteps h2,.teaStepsGrid h3,.wellnessReadingsHead h2,.wellnessClosing h2 {color:var(--holiday-pine)}
+.wellnessPageHeroCopy .eyebrow,.wellnessPageManifesto .eyebrow,.teaRitualSteps .eyebrow,.wellnessReadingsHead .eyebrow,.wellnessClosing .eyebrow {color:var(--holiday-berry)}
+.wellnessPageHeroImage span {background:var(--holiday-pine);color:#fff8ec}
+.wellnessPageManifesto {background:#f7f2e9}
+.wellnessPillars {background:#e7ecdf}
+.wellnessPillars article {border-color:#d4c59f}
+.wellnessPillars article:hover {background:#f3eadb}
+.wellnessPillars span,.teaStepsGrid article > span {color:var(--holiday-berry)}
+.teaFeature {background:linear-gradient(135deg,#183b2b,#28513b);color:#fbf6ea}
+.teaFeatureCopy .eyebrow,.teaFeaturePrice span {color:#e8cf91}
+.teaFeatureCopy h2 {color:#fff8ec}
+.teaFeature .wellnessPageActions .btn {background:#f5ead0;color:var(--holiday-pine)}
+.teaFeature .wellnessPageActions .btn:hover {background:#fff4dc}
+.teaFeature .wellnessPageActions .textLink {color:#fff8ec;border-color:#d9bd79}
+.teaRitualSteps {background:#f7f2e9}
+.teaStepsGrid article {border-color:#d7c69c}
+.wellnessReadings {background:#e7ecdf}
+.wellnessClosing {background:var(--holiday-berry);color:#fff8ec}
+.wellnessClosing h2 {color:#fff8ec}
+.wellnessClosing .eyebrow {color:#f0d99d}
+.wellnessClosing > p:not(.eyebrow) {color:#f7eadb}
+.wellnessClosing .btn {background:#f5ead0;color:var(--holiday-pine)}
+.wellnessClosing .textLink {color:#fff8ec;border-color:#e6cb8a}
+.journalArticlePage {position:relative;isolation:isolate;background:linear-gradient(180deg,#f7f2e9,#edf0e6)}
+.articleSection h2 {color:var(--holiday-pine)}
+.articleBody {color:#625f50}
+.articleImage {border-color:#d2c191}
+.drawer {background:#f7f2e9;border-left:1px solid #d1bf8d}
+.drawerHead {border-color:#d5c8a9}
+.drawerHead h2 {color:var(--holiday-pine)}
+.drawer .total b,.bagItem h3 {color:var(--holiday-pine)}
+.cartDrawer .btn,.drawer .btn {background:var(--holiday-pine)}
+.pageBag b,.bag b {background:var(--holiday-berry);color:#fff8ed}
+.filters {border-color:#d2c191}
+.filters button.active {color:var(--holiday-pine);border-color:var(--holiday-berry)}
+.holidayBanner {background:var(--holiday-pine);border-bottom-color:#d1b36d}
+.holidayMarquee,.marquee.holidayMarquee {background:var(--holiday-berry)}
+footer {background:var(--holiday-pine-deep);color:#fff8ec;border-top-color:#c9a75e}
+footer .footlinks a:hover,footer .social a:hover {color:#f0d99d}
+footer .social3d {background:#214735;border-color:#bea25d}
+footer .social3d b {color:#edd591}
+
+/* Small illustrated holiday moments, tucked into the margins and editorial breathing room. */
+#top .collection,#top .journey,#top .quote,#top .journal,#top .newsletter,
+.innerPage,.productPage,.scentOptionsPage,.journalArticlePage,
+.wellnessPageManifesto,.teaRitualSteps,.wellnessReadings,.wellnessClosing {
+  position:relative;
+  isolation:isolate;
+}
+#top .collection::after,#top .journey::before,#top .quote::after,#top .journal::before,#top .newsletter::after,
+.innerPage::after,.productPage::before,.scentOptionsPage::after,.journalArticlePage::before,
+.wellnessPageManifesto::after,.teaRitualSteps::after,.wellnessReadings::before,.wellnessClosing::after,footer::after {
+  content:"";
+  position:absolute;
+  display:block;
+  z-index:0;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-size:contain;
+  filter:drop-shadow(0 6px 12px rgba(23,55,41,.12));
+}
+#top .collection::after {
+  width:104px;height:138px;right:2.2vw;top:14px;
+  background-image:url('./assets/christmas-tree.svg');opacity:.3;
+}
+#top .journey::before {
+  width:128px;height:94px;right:2vw;bottom:8px;
+  background-image:url('./assets/christmas-gifts.svg');opacity:.34;
+}
+#top .quote::after {
+  width:112px;height:82px;left:3vw;bottom:8px;
+  background-image:url('./assets/christmas-gifts.svg');opacity:.38;
+}
+#top .journal::before {
+  width:100px;height:128px;right:2.5vw;top:12px;
+  background-image:url('./assets/christmas-tree.svg');opacity:.26;
+}
+#top .newsletter::after {
+  width:112px;height:144px;right:3vw;top:12px;
+  background-image:url('./assets/christmas-tree.svg');opacity:.3;
+}
+.innerPage::after {
+  width:94px;height:126px;right:2.4vw;top:122px;
+  background-image:url('./assets/christmas-tree.svg');opacity:.26;
+}
+.productPage::before {
+  width:130px;height:96px;left:2vw;bottom:8px;
+  background-image:url('./assets/christmas-gifts.svg');opacity:.28;
+}
+.scentOptionsPage::after {
+  width:126px;height:92px;right:3vw;top:110px;
+  background-image:url('./assets/christmas-gifts.svg');opacity:.3;
+}
+.journalArticlePage::before {
+  width:95px;height:124px;right:2.8vw;top:108px;
+  background-image:url('./assets/christmas-tree.svg');opacity:.24;
+}
+.wellnessPageManifesto::after {
+  width:116px;height:84px;right:4vw;bottom:8px;
+  background-image:url('./assets/christmas-gifts.svg');opacity:.3;
+}
+.teaRitualSteps::after {
+  width:94px;height:122px;left:2.5vw;bottom:4px;
+  background-image:url('./assets/christmas-tree.svg');opacity:.28;
+}
+.wellnessReadings::before {
+  width:96px;height:124px;right:2.5vw;top:28px;
+  background-image:url('./assets/christmas-tree.svg');opacity:.23;
+}
+.wellnessClosing::after {
+  width:128px;height:94px;right:3vw;bottom:2px;
+  background-image:url('./assets/christmas-gifts.svg');opacity:.35;
+}
+footer::after {
+  width:100px;height:74px;right:3vw;bottom:4px;
+  background-image:url('./assets/christmas-gifts.svg');opacity:.34;
+}
+#top .collection > *,#top .journey > *,#top .quote > *,#top .journal > *,#top .newsletter > *,
+.innerPage > *, .productPage > *, .scentOptionsPage > *, .journalArticlePage > *,
+.wellnessPageManifesto > *, .teaRitualSteps > *, .wellnessReadings > *, .wellnessClosing > *,footer > * {
+  position:relative;
+  z-index:1;
+}
+@media(max-width:700px) {
+  #top .collection::after {width:66px;height:88px;right:5px;top:12px;opacity:.23}
+  #top .journey::before {width:88px;height:65px;right:0;bottom:2px;opacity:.25}
+  #top .quote::after {width:78px;height:58px;left:0;bottom:2px;opacity:.26}
+  #top .journal::before {width:62px;height:82px;right:0;top:8px;opacity:.2}
+  #top .newsletter::after {width:70px;height:90px;right:0;top:4px;opacity:.22}
+  .innerPage::after {width:58px;height:78px;right:5px;top:118px;opacity:.2}
+  .productPage::before {width:82px;height:60px;left:0;bottom:0;opacity:.22}
+  .scentOptionsPage::after,.wellnessReadings::before {width:64px;height:48px;right:3px;top:95px;opacity:.2}
+  .journalArticlePage::before {width:56px;height:74px;right:3px;top:118px;opacity:.17}
+  .wellnessPageManifesto::after,.wellnessClosing::after {width:74px;height:55px;right:0;bottom:0;opacity:.22}
+  .teaRitualSteps::after {width:58px;height:76px;left:0;bottom:0;opacity:.2}
+  footer::after {width:72px;height:52px;right:6px;bottom:0;opacity:.35}
+}
+@media(prefers-reduced-motion:reduce) {
+  .christmasDecor,.christmasDecor * {animation:none!important}
+}
