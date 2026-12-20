@@ -842,7 +842,7 @@ footer .logo img {
   .holidaySeal { transform: none; }
 }
 
-/* Live countdown for the Dec 20–23 AfriEssence Christmas offer. */
+/* Countdown to the Dec 21–23 AfriEssence Christmas offer. */
 .holidayHero { height:auto; min-height:860px; }
 .holidayHero .heroCopy { min-height:860px; }
 .saleCountdown {
@@ -874,4 +874,154 @@ footer .logo img {
   .countdownTop { flex-direction:column; gap:5px; }
   .countdownUnit b { font-size:25px; }
   .countdownTimezone { font-size:7px; }
+}
+
+/* Christmas season system: carry the campaign palette through every route. */
+:root {
+  --holiday-pine:#244436;
+  --holiday-pine-deep:#18392a;
+  --holiday-berry:#7c3835;
+  --holiday-gold:#c8a96d;
+  --holiday-cream:#f7f2e9;
+}
+body {background:var(--holiday-cream)}
+.btn.dark,.btn:not(.light) {background:var(--holiday-pine);color:#fffaf0}
+.btn.dark:hover,.btn:not(.light):hover {background:var(--holiday-pine-deep)}
+.siteHeader.pageHeader {
+  top:42px;
+  border-color:rgba(200,169,109,.52);
+  background:rgba(249,246,238,.96);
+  box-shadow:0 12px 36px rgba(24,57,42,.14),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.siteHeader.pageHeader nav a:hover,.siteHeader.pageHeader nav a:focus-visible {background:#e5eadf;color:var(--holiday-pine)}
+.christmasPageRibbon {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:32;
+  min-height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  padding:6px 16px;
+  background:var(--holiday-pine);
+  color:#fbf6e9;
+  border-bottom:1px solid rgba(200,169,109,.72);
+  text-align:center;
+  font-size:8px;
+  line-height:1.3;
+  letter-spacing:.14em;
+}
+.christmasPageRibbon strong {color:#ead39a;font-size:8px;letter-spacing:.18em}
+.christmasPageRibbon span[aria-hidden="true"] {color:#d8bd7d;font-size:11px}
+.siteHeader.pageHeader .pageBag b {background:var(--holiday-berry)}
+.siteWatermark {opacity:.035}
+.innerPage {padding-top:155px;background:linear-gradient(180deg,#f5f1e7 0%,#fbf8f1 36%,#f7f2e9 100%)}
+.innerPage > .eyebrow {color:var(--holiday-berry)}
+.innerPage h1,.productPageCopy h1,.journalArticlePage h1 {color:var(--holiday-pine)}
+.innerIntro,.productLead {color:#695f50}
+.productPage {padding-top:145px;background:linear-gradient(120deg,#f7f2e9 0%,#f1ebdf 100%)}
+.productPageImage {background:#e6ddce;border:1px solid #d7c8aa;box-shadow:0 20px 42px rgba(36,68,54,.1)}
+.productPageCopy .eyebrow,.journalArticlePage > .eyebrow {color:var(--holiday-berry)}
+.productPrice {color:var(--holiday-pine)}
+.longStory {border-top-color:#d8c69e}
+footer {
+  position:relative;
+  overflow:hidden;
+  border-top:1px solid rgba(200,169,109,.55);
+  background:var(--holiday-pine-deep);
+  color:#f8f1e6;
+}
+footer:before {
+  content:'✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦';
+  position:absolute;
+  top:9px;
+  left:0;
+  width:100%;
+  overflow:hidden;
+  color:#d4b872;
+  text-align:center;
+  font-size:9px;
+  letter-spacing:.5em;
+  opacity:.8;
+  pointer-events:none;
+}
+footer .footlinks a:hover,.social3d:hover {color:#ead39a}
+footer .social3d {background:#244436;border-color:#b89b62;color:#f7f0e5}
+footer .social3d b {color:#e2cb91}
+.holidayBanner {border-bottom:1px solid rgba(200,169,109,.68)}
+.holidayHero {background-color:#e8dec9}
+.holidayHero:after {background:linear-gradient(90deg,#eee8d8 0%,#eee8d8e8 30%,#e4d6c1a8 55%,#2444361a 100%)}
+#top .collection {background:#faf7ef}
+#top .collection .sectionHead .eyebrow,#top .journal .eyebrow {color:var(--holiday-berry)}
+#top .filters {border-color:#cdbf9f}
+#top .filters button.active {color:var(--holiday-pine);border-color:var(--holiday-berry)}
+#top .productImg {background:#e9dfcf;box-shadow:0 14px 24px rgba(36,68,54,.12)}
+#top .cardInfo strong {color:var(--holiday-pine)}
+#top .story {background:#f2ecdf}
+#top .storyCopy .eyebrow,#top .journey .eyebrow,#top .ritualCopy .eyebrow,#top .wellnessCopy .eyebrow {color:var(--holiday-berry)}
+#top .journey {background:#e4eadd}
+#top .journeySteps {border-color:#b3bea9}
+#top .journeySteps b,#top .ingredientTiles span {color:var(--holiday-berry)}
+#top .rituals {background:var(--holiday-pine);color:#fbf6ed}
+#top .rituals .eyebrow {color:#e1ca91}
+#top .ritualList {border-color:#eadfd455}
+#top .ritualList b {color:#e5ca88}
+#top .rituals .btn.dark {background:#f5eddf;color:var(--holiday-pine)}
+#top .wellness {background:#e9dfcf}
+#top .wellnessIndex {background:var(--holiday-berry)}
+#top .quote {background:#f9f6ee}
+#top .quote .eyebrow {color:var(--holiday-berry)}
+#top .quote blockquote {color:var(--holiday-pine)}
+#top .glowEdit {background:#eee8dc}
+#top .glowCards div {border-color:#d8c9aa}
+#top .glowCards span {color:var(--holiday-berry)}
+#top .glowCards div:hover {background:#e2e8dc}
+#top .ingredients {background:#f7f2e9}
+#top .ingredientTiles > div {border-color:#d7c9ad}
+#top .journal {background:#eee8dc}
+#top .journalGrid article > div {border:1px solid #d5c39b}
+#top .newsletter {background:var(--holiday-berry);color:#fff8eb}
+#top .newsletter .eyebrow {color:#efdaa7}
+#top .newsletter input {color:#fff8eb}
+#top .newsletter input::placeholder {color:#f2dfc5}
+#top .newsletter form {border-color:#e4cf9d}
+#top .newsletter .btn.dark {background:#f5eddf;color:var(--holiday-pine)}
+.wellnessLandingPage {background:#f7f2e9}
+.wellnessPageHero {background:linear-gradient(135deg,#f6f1e7,#e8eadf)}
+.wellnessPageHeroCopy .eyebrow {color:var(--holiday-berry)}
+.wellnessPageHeroImage {border:1px solid #d5c39b;box-shadow:0 20px 45px rgba(36,68,54,.12)}
+.wellnessFeature,.wellnessArticleGrid {background:#f7f2e9}
+.scentOptionsPage {background:#f7f2e9}
+.scentOption {background:#f0eadf;border-color:#d8c9a7;box-shadow:0 12px 28px rgba(36,68,54,.08)}
+.scentOptionImage {background:#e5e4d9}
+.scentOptionCopy .eyebrow {color:var(--holiday-berry)}
+.journalArticlePage {background:#f7f2e9}
+.articleImage {border:1px solid #d5c39b;box-shadow:0 18px 38px rgba(36,68,54,.12)}
+.innerGrid .productImg,.scentOptionImage {border-radius:22px 22px 4px 4px}
+.innerGrid .card {padding-bottom:8px}
+.notFoundPage {background:linear-gradient(180deg,#f7f2e9,#e8eadf)}
+.saleCountdown.upcoming {border-color:rgba(203,177,119,.9)}
+@media(max-width:700px) {
+  .christmasPageRibbon {min-height:34px;gap:6px;padding:6px 8px;font-size:7px;letter-spacing:.07em}
+  .christmasPageRibbon strong {font-size:7px;letter-spacing:.11em}
+  .christmasPageRibbon span[aria-hidden="true"] {font-size:9px}
+  .siteHeader.pageHeader {top:42px}
+  .innerPage {padding-top:120px}
+  .productPage {padding-top:120px}
+  .journalArticlePage {padding-top:125px}
+  .wellnessPageHero {padding-top:120px}
+  footer:before {letter-spacing:.28em}
+}
+@media(prefers-reduced-motion:reduce) {
+  .siteHeader.pageHeader,.holidaySeal {transition:none}
+}
+.mobileMenu,.mobileMenu.pageMobileMenu {background:var(--holiday-pine-deep);color:#fbf6ed}
+.drawer {background:#f8f4eb;border-left:1px solid #d5c39b}
+.drawerHead {border-color:#d5c39b}
+.drawerHead h2 {color:var(--holiday-pine)}
+@media(max-width:700px) {
+  .siteHeader.pageHeader {flex-wrap:nowrap}
+  .siteHeader.pageHeader .logo {width:auto;flex:0 0 auto;justify-content:flex-start}
+  .siteHeader.pageHeader .pageActions {flex:0 0 auto}
 }
