@@ -1134,8 +1134,8 @@ footer .social3d b {color:#edd591}
   filter:drop-shadow(0 6px 12px rgba(23,55,41,.12));
 }
 #top .collection::after {
-  width:104px;height:138px;right:2.2vw;top:14px;
-  background-image:url('./assets/christmas-tree.svg');opacity:.3;
+  width:150px;height:225px;right:1.4vw;top:4px;
+  background-image:url('./assets/christmas-tree-premium.webp');opacity:.3;
 }
 #top .journey::before {
   width:128px;height:94px;right:2vw;bottom:8px;
@@ -1146,16 +1146,16 @@ footer .social3d b {color:#edd591}
   background-image:url('./assets/christmas-gifts.svg');opacity:.38;
 }
 #top .journal::before {
-  width:100px;height:128px;right:2.5vw;top:12px;
-  background-image:url('./assets/christmas-tree.svg');opacity:.26;
+  width:140px;height:210px;right:1.5vw;top:6px;
+  background-image:url('./assets/christmas-tree-premium.webp');opacity:.26;
 }
 #top .newsletter::after {
-  width:112px;height:144px;right:3vw;top:12px;
-  background-image:url('./assets/christmas-tree.svg');opacity:.3;
+  width:145px;height:218px;right:2vw;top:2px;
+  background-image:url('./assets/christmas-tree-premium.webp');opacity:.3;
 }
 .innerPage::after {
-  width:94px;height:126px;right:2.4vw;top:122px;
-  background-image:url('./assets/christmas-tree.svg');opacity:.26;
+  width:138px;height:207px;right:1.2vw;top:116px;
+  background-image:url('./assets/christmas-tree-premium.webp');opacity:.26;
 }
 .productPage::before {
   width:130px;height:96px;left:2vw;bottom:8px;
@@ -1166,20 +1166,20 @@ footer .social3d b {color:#edd591}
   background-image:url('./assets/christmas-gifts.svg');opacity:.3;
 }
 .journalArticlePage::before {
-  width:95px;height:124px;right:2.8vw;top:108px;
-  background-image:url('./assets/christmas-tree.svg');opacity:.24;
+  width:128px;height:192px;right:1.4vw;top:104px;
+  background-image:url('./assets/christmas-tree-premium.webp');opacity:.24;
 }
 .wellnessPageManifesto::after {
   width:116px;height:84px;right:4vw;bottom:8px;
   background-image:url('./assets/christmas-gifts.svg');opacity:.3;
 }
 .teaRitualSteps::after {
-  width:94px;height:122px;left:2.5vw;bottom:4px;
-  background-image:url('./assets/christmas-tree.svg');opacity:.28;
+  width:128px;height:192px;left:1.5vw;bottom:2px;
+  background-image:url('./assets/christmas-tree-premium.webp');opacity:.28;
 }
 .wellnessReadings::before {
-  width:96px;height:124px;right:2.5vw;top:28px;
-  background-image:url('./assets/christmas-tree.svg');opacity:.23;
+  width:138px;height:207px;right:1.2vw;top:22px;
+  background-image:url('./assets/christmas-tree-premium.webp');opacity:.23;
 }
 .wellnessClosing::after {
   width:128px;height:94px;right:3vw;bottom:2px;
@@ -1196,17 +1196,18 @@ footer::after {
   z-index:1;
 }
 @media(max-width:700px) {
-  #top .collection::after {width:66px;height:88px;right:5px;top:12px;opacity:.23}
+  #top .collection::after {width:86px;height:129px;right:2px;top:8px;opacity:.23}
   #top .journey::before {width:88px;height:65px;right:0;bottom:2px;opacity:.25}
   #top .quote::after {width:78px;height:58px;left:0;bottom:2px;opacity:.26}
-  #top .journal::before {width:62px;height:82px;right:0;top:8px;opacity:.2}
-  #top .newsletter::after {width:70px;height:90px;right:0;top:4px;opacity:.22}
-  .innerPage::after {width:58px;height:78px;right:5px;top:118px;opacity:.2}
+  #top .journal::before {width:78px;height:117px;right:0;top:4px;opacity:.2}
+  #top .newsletter::after {width:88px;height:132px;right:0;top:2px;opacity:.22}
+  .innerPage::after {width:78px;height:117px;right:2px;top:112px;opacity:.2}
   .productPage::before {width:82px;height:60px;left:0;bottom:0;opacity:.22}
-  .scentOptionsPage::after,.wellnessReadings::before {width:64px;height:48px;right:3px;top:95px;opacity:.2}
-  .journalArticlePage::before {width:56px;height:74px;right:3px;top:118px;opacity:.17}
+  .scentOptionsPage::after {width:64px;height:48px;right:3px;top:95px;opacity:.2}
+  .wellnessReadings::before {width:80px;height:120px;right:3px;top:8px;opacity:.18}
+  .journalArticlePage::before {width:76px;height:114px;right:2px;top:112px;opacity:.17}
   .wellnessPageManifesto::after,.wellnessClosing::after {width:74px;height:55px;right:0;bottom:0;opacity:.22}
-  .teaRitualSteps::after {width:58px;height:76px;left:0;bottom:0;opacity:.2}
+  .teaRitualSteps::after {width:76px;height:114px;left:0;bottom:0;opacity:.2}
   footer::after {width:72px;height:52px;right:6px;bottom:0;opacity:.35}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -1243,4 +1244,166 @@ footer::after {
   .countdownUnit b {font-size:29px}
   .countdownUnit small {font-size:7px}
   .countdownTimezone {margin-top:12px;font-size:7px}
+}
+
+/* Higher-fidelity festive accents: photo-real evergreen and AfriEssence Santa. */
+.holidaySeal::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  right:-70px;
+  bottom:-34px;
+  width:88px;
+  height:132px;
+  background:url('./assets/afriessence-santa.webp') center bottom/contain no-repeat;
+  filter:drop-shadow(0 7px 12px rgba(20,37,27,.22));
+  pointer-events:none;
+}
+#top .quote::before,#top .newsletter::before,.innerPage::before,.scentOptionsPage::before,
+.journalArticlePage::after,.wellnessClosing::before,.wellnessReadings::after,.wellnessPageHeroCopy::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  display:block;
+  background:url('./assets/afriessence-santa.webp') center bottom/contain no-repeat;
+  filter:drop-shadow(0 7px 12px rgba(20,37,27,.16));
+  opacity:.66;
+  pointer-events:none;
+}
+#top .quote::before {
+  width:132px;height:198px;right:3vw;bottom:4px;
+}
+#top .newsletter::before {
+  width:135px;height:202px;left:3vw;bottom:2px;opacity:.56;
+}
+.innerPage::before {
+  width:126px;height:189px;left:1vw;top:120px;opacity:.4;
+}
+.scentOptionsPage::before {
+  width:112px;height:168px;left:1.2vw;top:105px;opacity:.43;
+}
+.journalArticlePage::after {
+  width:122px;height:183px;left:1.5vw;top:106px;opacity:.4;
+}
+.wellnessClosing::before {
+  width:128px;height:192px;left:2vw;bottom:0;opacity:.55;
+}
+.wellnessReadings::after {
+  width:122px;height:183px;left:2vw;bottom:0;opacity:.42;
+}
+.wellnessPageHeroCopy {position:relative;isolation:isolate}
+.wellnessPageHeroCopy::after {
+  width:106px;height:159px;right:-88px;bottom:-38px;opacity:.52;
+}
+
+/* All catalog, detail and bag prices switch together when the Monday sale opens. */
+.priceDisplay {
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+  max-width:100%;
+  font:inherit;
+  line-height:1.2;
+  vertical-align:middle;
+}
+.priceOriginalGroup {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+}
+.priceCurrent {
+  color:var(--holiday-pine)!important;
+  font:600 1em/1.15 'DM Sans',sans-serif!important;
+  white-space:nowrap;
+}
+.originalPrice {
+  color:#8c7667;
+  font:400 .78em/1.15 'DM Sans',sans-serif;
+  text-decoration-line:line-through;
+  text-decoration-color:var(--holiday-berry);
+  text-decoration-thickness:2px;
+  white-space:nowrap;
+}
+.saleRibbon {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:3px 6px;
+  color:#fff8ed;
+  background:linear-gradient(135deg,#9c443b,#74312e);
+  border:1px solid #d7b86a;
+  box-shadow:0 2px 5px rgba(74,34,28,.2);
+  font:700 7px/1 'DM Sans',sans-serif;
+  letter-spacing:.05em;
+  transform:rotate(-4deg);
+  white-space:nowrap;
+}
+.saleRibbon::before,.saleRibbon::after {content:"";position:absolute;top:2px;width:5px;height:8px;background:#6d2d29;z-index:-1}
+.saleRibbon::before {left:-3px;transform:skewY(28deg)}
+.saleRibbon::after {right:-3px;transform:skewY(-28deg)}
+.saleRibbon i {color:#f2d990;font-size:6px;font-style:normal}
+.cardInfo > .priceDisplay {margin-left:auto;align-self:flex-start}
+#top .collection .cardInfo > .priceDisplay {margin-left:0;align-self:center}
+.scentOptionPurchase .priceDisplay {justify-content:flex-start}
+.productPrice .priceDisplay {font-size:clamp(19px,2vw,26px);justify-content:flex-start}
+.productPrice .originalPrice {font-size:.67em}
+.productPrice .saleRibbon {font-size:8px}
+.teaFeaturePrice .priceDisplay {color:#fff8ed}
+.teaFeaturePrice .priceCurrent {color:#fff8ed!important}
+.teaFeaturePrice .originalPrice {color:#e8ddc6}
+.bagItem .priceDisplay {justify-content:flex-start;flex-wrap:wrap}
+.bagItem .priceCurrent {font-size:13px!important}
+.total > .priceDisplay {justify-content:flex-end}
+.total > .priceDisplay .priceCurrent {font-size:17px!important}
+@media(max-width:900px) {
+  .innerPage::before {width:92px;height:138px;left:0;top:128px;opacity:.3}
+  .scentOptionsPage::before,.journalArticlePage::after {width:84px;height:126px;left:0;opacity:.3}
+  .wellnessPageHeroCopy::after {width:80px;height:120px;right:-62px;bottom:-30px;opacity:.4}
+}
+@media(max-width:700px) {
+  .holidaySeal::after {width:62px;height:93px;right:-43px;bottom:-24px}
+  #top .quote::before {width:82px;height:123px;right:0;bottom:2px;opacity:.42}
+  #top .newsletter::before {width:82px;height:123px;left:0;bottom:0;opacity:.4}
+  .innerPage::before {width:60px;height:90px;left:0;top:120px;opacity:.24}
+  .scentOptionsPage::before,.journalArticlePage::after {width:62px;height:93px;left:0;top:120px;opacity:.25}
+  .wellnessClosing::before,.wellnessReadings::after {width:72px;height:108px;left:0;bottom:0;opacity:.3}
+  .wellnessPageHeroCopy::after {width:64px;height:96px;right:-28px;bottom:-34px;opacity:.34}
+  .priceDisplay {gap:5px}
+  .priceOriginalGroup {gap:3px}
+  .saleRibbon {padding:2px 4px;font-size:6px}
+  .originalPrice {font-size:.72em}
+  .cardInfo > .priceDisplay {max-width:100%;flex-wrap:wrap;gap:4px}
+  .bagItem .priceDisplay {gap:4px}
+  .scentOptionPurchase .priceDisplay {max-width:145px;flex-wrap:wrap}
+}
+.wellnessProduct > .priceDisplay {margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.teaFeaturePrice > .priceDisplay {margin-left:auto;justify-content:flex-end}
+.scentOptionPurchase > .priceDisplay {flex:0 1 auto}
+@media(max-width:700px) {
+  .wellnessProduct > .priceDisplay {max-width:130px}
+  .teaFeaturePrice > .priceDisplay {max-width:140px;flex-wrap:wrap}
+  .holidaySeal::after {right:-37px;width:56px;height:84px}
+}
+.productPage::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  right:1vw;
+  bottom:0;
+  width:126px;
+  height:189px;
+  background:url('./assets/afriessence-santa.webp') center bottom/contain no-repeat;
+  filter:drop-shadow(0 7px 12px rgba(20,37,27,.16));
+  opacity:.38;
+  pointer-events:none;
+}
+@media(max-width:700px) {
+  .productPage::after {right:0;width:72px;height:108px;opacity:.24}
+}
+@media(max-width:700px) {
+  .innerGrid .cardInfo {flex-direction:column;align-items:center;gap:7px}
+  .innerGrid .cardInfo > .priceDisplay {margin-left:0;align-self:center;justify-content:center}
 }
