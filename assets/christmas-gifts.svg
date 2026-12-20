@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190" fill="none">
+  <defs>
+    <filter id="shadow" x="2" y="8" width="256" height="180" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#2A3C2F" flood-opacity=".16"/></filter>
+    <linearGradient id="red" x1="30" y1="95" x2="130" y2="174" gradientUnits="userSpaceOnUse"><stop stop-color="#A94740"/><stop offset="1" stop-color="#78332F"/></linearGradient>
+    <linearGradient id="green" x1="122" y1="58" x2="226" y2="143" gradientUnits="userSpaceOnUse"><stop stop-color="#3D7656"/><stop offset="1" stop-color="#1B4632"/></linearGradient>
+    <linearGradient id="cream" x1="78" y1="49" x2="166" y2="114" gradientUnits="userSpaceOnUse"><stop stop-color="#F3E5C7"/><stop offset="1" stop-color="#D8BD83"/></linearGradient>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M22 105h106v68H22z" fill="url(#red)" stroke="#E5C77D" stroke-width="2"/>
+    <path d="M65 105h20v68H65z" fill="#E6C77E"/>
+    <path d="M16 91h118v22H16z" rx="4" fill="#B75249" stroke="#E5C77D" stroke-width="2"/>
+    <path d="M65 91h20v22H65z" fill="#F0D895"/>
+    <path d="M75 91c-27-2-34-22-19-26 14-4 23 12 19 26Zm0 0c3-25 22-34 28-21 5 12-10 23-28 21Z" fill="#E6C77E" stroke="#FFF0C5" stroke-width="2"/>
+    <path d="M131 76h103v67H131z" fill="url(#green)" stroke="#E5C77D" stroke-width="2"/>
+    <path d="M172 76h20v67h-20z" fill="#D9B96E"/>
+    <path d="M125 62h115v22H125z" fill="#315F45" stroke="#E5C77D" stroke-width="2"/>
+    <path d="M172 62h20v22h-20z" fill="#F0D895"/>
+    <path d="M182 62c-24-1-30-17-17-22 12-4 21 9 17 22Zm0 0c3-23 20-29 25-17 4 11-10 20-25 17Z" fill="#E6C77E" stroke="#FFF0C5" stroke-width="2"/>
+    <path d="M95 44h76v48H95z" fill="url(#cream)" stroke="#9A7540" stroke-width="2"/>
+    <path d="M123 44h19v48h-19z" fill="#A7443C"/>
+    <path d="M90 34h86v16H90z" fill="#F0E1BD" stroke="#9A7540" stroke-width="2"/>
+    <path d="M123 34h19v16h-19z" fill="#B94C43"/>
+    <path d="M132 34c-19-1-22-13-12-16 9-3 16 7 12 16Zm0 0c3-16 15-21 19-12 3 8-8 14-19 12Z" fill="#B94C43" stroke="#F7E7C0" stroke-width="1.5"/>
+    <circle cx="43" cy="126" r="3" fill="#F1D78E"/><circle cx="217" cy="101" r="3" fill="#F1D78E"/>
+  </g>
+</svg>
