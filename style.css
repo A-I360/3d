@@ -743,3 +743,135 @@ footer .logo img {
   footer .logo img {width:min(270px,82vw);max-width:82vw;height:140px}
   .siteWatermark {background-size:88vw auto;opacity:.04}
 }
+
+/* AfriEssence Christmas sale campaign — seasonal, elegant, and discount-ready. */
+.holidayBanner {
+  min-height: 40px;
+  padding: 7px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  background: #244436;
+  color: #fff8ed;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-size: 9px;
+  position: relative;
+  z-index: 2;
+}
+.holidayBanner > span:nth-child(2) { display: flex; align-items: baseline; gap: 12px; }
+.holidayBanner strong { font-size: 9px; font-weight: 600; }
+.holidayBanner i { color: #ead7ad; font-size: 9px; font-style: normal; letter-spacing: .07em; text-transform: none; }
+.holidaySparkle { color: #d9bd7b; font-size: 12px; }
+.siteHeader.homeHeader { top: 52px; }
+.siteHeader.homeHeader.scrolled { top: 10px; }
+.holidayHero {
+  background-color: #e6d8c2;
+  background-image: url('./assets/hero-model-afriessence-body-oil.jpg'), radial-gradient(ellipse at 10% 90%, #f2e6ce 0, transparent 43%);
+  background-position: center, center;
+  background-size: cover, cover;
+}
+.holidayHero:after {
+  background: linear-gradient(90deg, #eee4d2 0%, #eee4d2ed 30%, #e4d6c1a8 55%, #2444361a 100%);
+}
+.holidayHero:before {
+  content: '✦';
+  position: absolute;
+  z-index: 1;
+  top: 148px;
+  left: 7vw;
+  color: #a68248;
+  font-size: 18px;
+  text-shadow: 36px 39px 0 #a6824840, 10px 90px 0 #a6824850;
+  pointer-events: none;
+}
+.holidayHero .heroCopy { padding-top: 165px; }
+.holidayEyebrow { color: #8b3f37; line-height: 1.8; }
+.holidayEyebrow span { color: #315643; font-weight: 600; }
+.holidayHero h1 { color: #254638; text-transform: none; letter-spacing: -.055em; }
+.holidayHero h1 i { color: #8b3f37; }
+.holidayHero .lead { color: #5c5042; }
+.holidayHero .btn.dark { background: #254638; }
+.holidayHero .textLink { border-color: #9f8870; }
+.holidayFootnote {
+  margin-top: 31px;
+  color: #75634c;
+  font: italic 15px 'Playfair Display', serif;
+}
+.holidaySeal {
+  position: absolute;
+  z-index: 1;
+  right: clamp(34px, 7vw, 110px);
+  bottom: 58px;
+  width: 110px;
+  height: 110px;
+  border: 1px solid #f7eddbcc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #fff9ed;
+  background: #244436db;
+  box-shadow: 0 8px 30px #24190e2e, inset 0 0 0 5px #ffffff13;
+  transform: rotate(8deg);
+}
+.holidaySeal span,.holidaySeal small { letter-spacing: .2em; font-size: 8px; }
+.holidaySeal b { color: #e8ce91; font-size: 20px; line-height: 1.4; }
+.holidayMarquee { background: #7c3835; }
+#holiday-update { max-width: 380px; }
+@media(max-width:700px) {
+  .holidayBanner { min-height: 48px; padding: 6px 10px; gap: 8px; font-size: 8px; }
+  .holidayBanner > span:nth-child(2) { flex-direction: column; align-items: center; gap: 2px; }
+  .holidayBanner strong,.holidayBanner i { font-size: 8px; }
+  .siteHeader.homeHeader { top: 58px; }
+  .siteHeader.homeHeader.scrolled { top: 8px; }
+  .holidayHero { background-position: 68% center, center; }
+  .holidayHero:after { background: linear-gradient(180deg, #eee4d2 0%, #eee4d2e8 43%, #eee4d276 100%); }
+  .holidayHero:before { top: 24px; left: 26px; font-size: 15px; }
+  .holidayHero .heroCopy { padding-top: 54px; padding-bottom: 46px; }
+  .holidayEyebrow { max-width: 330px; font-size: 8px; }
+  .holidayFootnote { margin-top: 24px; }
+  .holidaySeal { width: 76px; height: 76px; right: 18px; bottom: 18px; }
+  .holidaySeal span,.holidaySeal small { font-size: 6px; }
+  .holidaySeal b { font-size: 15px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .holidaySeal { transform: none; }
+}
+
+/* Live countdown for the Dec 20–23 AfriEssence Christmas offer. */
+.holidayHero { height:auto; min-height:860px; }
+.holidayHero .heroCopy { min-height:860px; }
+.saleCountdown {
+  width:min(100%, 480px);
+  margin:24px auto 0;
+  padding:14px 18px 12px;
+  border:1px solid rgba(203,177,119,.72);
+  border-radius:12px;
+  background:rgba(24,57,42,.92);
+  color:#f8f1e7;
+  box-shadow:0 10px 28px rgba(31,29,19,.14), inset 0 1px 0 rgba(255,255,255,.08);
+  text-align:center;
+  transform:none!important;
+}
+.countdownTop { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 12px; }
+.countdownTop strong { color:#ead39a; font-size:9px; font-weight:600; letter-spacing:.17em; }
+.countdownTop span { color:#eee6d7; font-size:8px; letter-spacing:.09em; }
+.countdownUnits { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:13px; }
+.countdownUnit { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.countdownUnit b { color:#fffaf1; font:400 29px/1 'Playfair Display',serif; font-variant-numeric:tabular-nums; }
+.countdownUnit small { color:#d6c5a7; font-size:8px; letter-spacing:.13em; text-transform:uppercase; }
+.countdownTimezone { display:block; margin-top:11px; color:#d3c7b4; font-size:8px; letter-spacing:.12em; }
+.saleCountdown.live { border-color:rgba(184,131,91,.86); }
+.saleCountdown.ended { padding:13px 16px; }
+@media(max-width:700px) {
+  .holidayHero { min-height:0; height:auto; }
+  .holidayHero .heroCopy { min-height:0; }
+  .saleCountdown { margin-top:22px; padding:13px 12px 11px; }
+  .countdownTop { flex-direction:column; gap:5px; }
+  .countdownUnit b { font-size:25px; }
+  .countdownTimezone { font-size:7px; }
+}
