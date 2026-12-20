@@ -1212,3 +1212,35 @@ footer::after {
 @media(prefers-reduced-motion:reduce) {
   .christmasDecor,.christmasDecor * {animation:none!important}
 }
+
+/* Give the countdown more presence in the Christmas hero without crowding mobile. */
+@media(min-width:701px) {
+  .holidayHero .heroCopy {
+    padding-left:clamp(58px,6.5vw,110px);
+    padding-right:clamp(58px,6.5vw,110px);
+  }
+  .saleCountdown {
+    width:min(100%,600px);
+    margin-top:28px;
+    padding:22px 26px 19px;
+    border-radius:16px;
+  }
+  .countdownTop {gap:8px 16px}
+  .countdownTop strong {font-size:11px}
+  .countdownTop span {font-size:10px}
+  .countdownUnits {gap:11px;margin-top:18px}
+  .countdownUnit {gap:7px;padding:12px 8px 10px;border:1px solid rgba(234,211,154,.22);border-radius:10px;background:rgba(255,255,255,.055)}
+  .countdownUnit b {font-size:38px}
+  .countdownUnit small {font-size:9px}
+  .countdownTimezone {margin-top:14px;font-size:9px}
+}
+@media(max-width:700px) {
+  .saleCountdown {padding:16px 12px 14px;border-radius:14px}
+  .countdownTop strong {font-size:10px}
+  .countdownTop span {font-size:8px}
+  .countdownUnits {gap:6px;margin-top:14px}
+  .countdownUnit {gap:5px;padding:9px 3px 8px;border:1px solid rgba(234,211,154,.2);border-radius:9px;background:rgba(255,255,255,.05)}
+  .countdownUnit b {font-size:29px}
+  .countdownUnit small {font-size:7px}
+  .countdownTimezone {margin-top:12px;font-size:7px}
+}
