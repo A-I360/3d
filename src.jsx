@@ -31,15 +31,17 @@ const CHRISTMAS_SALE_START = Date.UTC(2026, 11, 20, 23, 0, 0); // Mon Dec 21, 00
 const CHRISTMAS_SALE_END = Date.UTC(2026, 11, 23, 22, 59, 59); // Wed Dec 23, 23:59 WAT
 const isChristmasSaleLive = () => Date.now() >= CHRISTMAS_SALE_START && Date.now() <= CHRISTMAS_SALE_END;
 const salePriceFor = amount => isChristmasSaleLive() ? Math.round(amount * 0.75) : amount;
-function PriceDisplay({amount, className = ''}) {
+function PriceDisplay({amount, className = '', prefix = '', discountedAmount}) {
   const saleLive = isChristmasSaleLive();
-  return <span className={`priceDisplay${saleLive ? ' isDiscounted' : ''}${className ? ` ${className}` : ''}`} aria-label={saleLive ? `Original price ${formatPrice(amount)}, sale price ${formatPrice(Math.round(amount * 0.75))}` : formatPrice(amount)}>
+  const currentPrice = discountedAmount ?? Math.round(amount * 0.75);
+  return <span className={`priceDisplay${saleLive ? ' isDiscounted' : ''}${className ? ` ${className}` : ''}`} aria-label={`${prefix ? `${prefix} ` : ''}${saleLive ? `original price ${formatPrice(amount)}, sale price ${formatPrice(currentPrice)}` : formatPrice(amount)}`}>
+    {prefix && <span className="pricePrefix">{prefix}</span>}
     {saleLive ? <>
       <span className="priceOriginalGroup">
         <s className="originalPrice">{formatPrice(amount)}</s>
         <span className="saleRibbon"><i aria-hidden="true">✦</i> 25% OFF <i aria-hidden="true">✦</i></span>
       </span>
-      <strong className="priceCurrent">{formatPrice(Math.round(amount * 0.75))}</strong>
+      <strong className="priceCurrent">{formatPrice(currentPrice)}</strong>
     </> : <strong className="priceCurrent">{formatPrice(amount)}</strong>}
   </span>;
 }
@@ -68,6 +70,25 @@ const products = [
     price: 5500,
     cat: 'BODY',
     img: 'lushwood-body-oil-50ml-editorial.jpg',
+  },
+  {
+    slug: 'lushwood-body-serum',
+    name: 'Lushwood Body Serum',
+    desc: 'A silky, botanical body serum for a smooth, softly scented finish.',
+    price: 5500,
+    isNew: true,
+    cat: 'BODY',
+    img: 'lushwood-body-serum.jpg',
+  },
+  {
+    slug: 'rainbow-collection-body-oil',
+    name: 'Rainbow Collection Body Oil',
+    desc: 'Six colourful scent stories, from sweet cassis to dark plum.',
+    price: 3500,
+    pricePrefix: 'From',
+    isNew: true,
+    cat: 'BODY',
+    img: 'rainbow-collection-body-oil.jpg',
   },
   {
     slug: 'all-scented-body-oils-50ml',
@@ -126,6 +147,25 @@ const products = [
     img: 'herbal-tea-sachet-editorial.jpg',
   },
   {
+    slug: 'functional-herbal-tea-blends',
+    name: 'Functional Herbal Tea Blends',
+    desc: 'Three thoughtfully named blends for cycle-aware and evening rituals.',
+    price: 1500,
+    isNew: true,
+    cat: 'WELLNESS',
+    img: 'functional-herbal-teas.jpg',
+  },
+  {
+    slug: 'designer-perfume-oils',
+    name: 'Designer Perfume Oils',
+    desc: 'Pocket-sized perfume oil profiles in three easy-to-layer sizes.',
+    price: 2000,
+    pricePrefix: 'From',
+    isNew: true,
+    cat: 'RADIANCE',
+    img: 'designer-perfume-oils.jpg',
+  },
+  {
     slug: 'black-luxe-face-body-cleanser',
     name: 'Black Luxe Face & Body Cleanser',
     desc: 'A richly lathering cleanser for face and body.',
@@ -181,12 +221,95 @@ const scentedBodyOilProducts = products
       size,
     }));
   });
-const cartProducts = [...products, ...scentedBodyOilProducts];
+const rainbowOilScents = [
+  {slug:'sweet-cassis',name:'Sweet Cassis',color:'#b84448',colorName:'Red',description:'A juicy red-fruit impression with a soft, sweet finish.'},
+  {slug:'burnt-amber',name:'Burnt Amber',color:'#c47735',colorName:'Orange',description:'A warm amber scent with a rounded, sunlit character.'},
+  {slug:'honey-dew',name:'Honey Dew',color:'#d6bd4a',colorName:'Yellow',description:'A fresh, gently sweet scent inspired by ripe melon.'},
+  {slug:'green-moss',name:'Green Moss',color:'#667a55',colorName:'Green',description:'A green, earthy impression with a calm botanical feel.'},
+  {slug:'rain-water',name:'Rain Water',color:'#668fa0',colorName:'Blue',description:'A crisp, airy scent reminiscent of clean rain.'},
+  {slug:'dark-plum',name:'Dark Plum',color:'#70516d',colorName:'Purple',description:'A deep, softly fruity scent with a velvety finish.'},
+];
+const rainbowOilSizes = [{value:'30ml',price:3500},{value:'50ml',price:5000}];
+const rainbowOilVariants = rainbowOilScents.flatMap(scent => rainbowOilSizes.map(size => ({
+  slug:`rainbow-collection-body-oil-${scent.slug}-${size.value.toLowerCase()}`,
+  parentSlug:'rainbow-collection-body-oil',
+  scent:scent.slug,
+  scentName:`${scent.colorName} / ${scent.name}`,
+  name:`Rainbow Collection Body Oil — ${scent.colorName} / ${scent.name} — ${size.value}`,
+  desc:scent.description,
+  size:size.value,
+  price:size.price,
+  cat:'BODY',
+  img:'rainbow-collection-body-oil.jpg',
+})));
+const functionalTeaBlends = [
+  {slug:'pcos-wellness',name:'PCOS Wellness Blend',description:'A gentle botanical cup for a considered, cycle-aware wellness routine.'},
+  {slug:'period-comfort',name:'Period Comfort Blend',description:'A warming cup to accompany a slower, more comfortable-feeling period ritual.'},
+  {slug:'night-calm',name:'Calming Night-Time Blend',description:'A soothing evening infusion to help make room for a quiet wind-down.'},
+];
+const functionalTeaVariants = functionalTeaBlends.map(blend => ({
+  slug:`functional-herbal-tea-blends-${blend.slug}`,
+  parentSlug:'functional-herbal-tea-blends',
+  blend:blend.slug,
+  scentName:blend.name,
+  name:`${blend.name} Herbal Tea`,
+  desc:blend.description,
+  price:1500,
+  cat:'WELLNESS',
+  img:'functional-herbal-teas.jpg',
+}));
+const perfumeOilScents = [
+  {slug:'oud-maracuja',name:'Oud Maracuja'},
+  {slug:'feminine-seduction',name:'Feminine Seduction (Afeef by Lattafa)'},
+  {slug:'mad-about-you',name:'Mad About You'},
+  {slug:'my-way',name:'My Way'},
+  {slug:'amouage-interlude',name:'Amouage Interlude'},
+];
+const perfumeOilSizes = [{value:'3ml',price:2000},{value:'6ml',price:3500},{value:'10ml',price:5000}];
+const designerPerfumeVariants = perfumeOilScents.flatMap(scent => perfumeOilSizes.map(size => ({
+  slug:`designer-perfume-oils-${scent.slug}-${size.value.toLowerCase()}`,
+  parentSlug:'designer-perfume-oils',
+  scent:scent.slug,
+  scentName:scent.name,
+  size:size.value,
+  name:`${scent.name} Perfume Oil ${size.value}`,
+  desc:'A concentrated, pocket-sized perfume oil profile for your fragrance ritual.',
+  price:size.price,
+  cat:'RADIANCE',
+  img:'designer-perfume-oils.jpg',
+})));
+const cartProducts = [...products, ...scentedBodyOilProducts, ...rainbowOilVariants, ...functionalTeaVariants, ...designerPerfumeVariants];
+const productConfigurations = {
+  'rainbow-collection-body-oil': {
+    axes:[
+      {key:'scent',label:'Choose your colour + scent',values:rainbowOilScents.map(scent=>({value:scent.slug,label:`${scent.colorName} · ${scent.name}`,color:scent.color}))},
+      {key:'size',label:'Choose a size',values:rainbowOilSizes.map(size=>({value:size.value,label:size.value}))},
+    ], variants:rainbowOilVariants,
+    story:'Choose a shade for the mood: Sweet Cassis, Burnt Amber, Honey Dew, Green Moss, Rain Water or Dark Plum. The rainbow collection brings fragrance choice to your everyday body-oil ritual.',
+  },
+  'functional-herbal-tea-blends': {
+    axes:[{key:'blend',label:'Choose your blend',values:functionalTeaBlends.map(blend=>({value:blend.slug,label:blend.name,detail:blend.description}))}],
+    variants:functionalTeaVariants,
+    story:'Choose from a PCOS wellness blend, a period comfort blend or a calming night-time blend. These teas are for general wellbeing and are not intended to diagnose, treat or cure any health condition; speak with a qualified health professional about personal medical concerns.',
+    note:'Wellness blends are not a substitute for medical care or prescribed treatment.',
+  },
+  'designer-perfume-oils': {
+    axes:[
+      {key:'scent',label:'Choose a fragrance profile',values:perfumeOilScents.map(scent=>({value:scent.slug,label:scent.name}))},
+      {key:'size',label:'Choose a size',values:perfumeOilSizes.map(size=>({value:size.value,label:size.value}))},
+    ], variants:designerPerfumeVariants,
+    story:'Explore five fragrance profiles in compact perfume oil sizes. Select a scent and bottle size to see your price. Names identify the scent profiles offered and do not imply affiliation with the referenced fragrance houses.',
+  },
+};
 
 const stories = {
   'baovera-therapy-hair-oil-100ml': 'Baovera Therapy Hair Oil brings a nourishing botanical ritual to wash day and the moments in between. Take a little time to care for your crown, ends and everything between.',
   'baovera-therapy-hair-oil-50ml': 'Baovera Therapy Hair Oil brings a nourishing botanical ritual to wash day and the moments in between. Take a little time to care for your crown, ends and everything between.',
   'lushwood-body-oil-50ml': 'Inspired by sun-warmed wood and a slow afternoon in the shade, this silky blend was created to leave skin soft and quietly scented.',
+  'lushwood-body-serum': 'A lightweight serum texture for the body, shown in the AfriEssence Lushwood bottle. Smooth over skin as part of your daily moisture ritual.',
+  'rainbow-collection-body-oil': 'Choose a shade for the mood: Sweet Cassis, Burnt Amber, Honey Dew, Green Moss, Rain Water or Dark Plum. The rainbow collection brings fragrance choice to your everyday body-oil ritual.',
+  'functional-herbal-tea-blends': 'Choose a PCOS wellness blend, a period comfort blend or a calming night-time blend. These teas are for general wellbeing and are not intended to diagnose, treat or cure any health condition; speak with a qualified health professional about personal medical concerns.',
+  'designer-perfume-oils': 'Explore five fragrance profiles in compact perfume oil sizes. Names identify the scent profiles offered and do not imply affiliation with the referenced fragrance houses.',
   'all-scented-body-oils-50ml': 'Choose the fragrance that suits your mood. This collection of scented body oils turns daily moisturising into a small, personal ritual.',
   'all-scented-body-oils-30ml': 'Choose the fragrance that suits your mood. This collection of scented body oils turns daily moisturising into a small, personal ritual.',
   'healing-glow-body-butter': 'Made for a moment of comfort, this rich butter melts into dry skin and turns everyday moisture into a sensorial pause.',
@@ -449,7 +572,7 @@ function CartDrawer({cart, onClose, onRemove, checkoutHref}) {
         <div><h3>{product.name}</h3><PriceDisplay amount={product.price} className="bagPrice"/></div>
         <button onClick={() => onRemove(index)} aria-label={`Remove ${product.name} from bag`}><X/></button>
       </div>)}
-      <div className="total"><span>Subtotal</span><PriceDisplay amount={cart.reduce((total, product) => total + salePriceFor(product.price), 0)} className="subtotalPrice"/></div>
+      <div className="total"><span>Subtotal</span><PriceDisplay amount={cart.reduce((total, product) => total + product.price, 0)} discountedAmount={cart.reduce((total, product) => total + salePriceFor(product.price), 0)} className="subtotalPrice"/></div>
       <a className="btn dark checkout" href={checkoutHref} target="_blank" rel="noreferrer">Checkout on WhatsApp <ArrowUpRight/></a>
     </> : <div className="empty">Your ritual awaits.<br/><button className="continueShopping" onClick={onClose}>Continue shopping</button></div>}
   </aside>;
@@ -480,6 +603,50 @@ function ScentedBodyOilCard({product, showStory = false}) {
     </>}
     <a className="view" href={productUrl}>Choose a scent <ArrowUpRight/></a>
   </article>;
+}
+
+function ConfiguredProductPage({product, configuration, onAdd, cartCount, onOpenBag}) {
+  const [selection, setSelection] = useState(() => Object.fromEntries(configuration.axes.map(axis => [axis.key, axis.values[0].value])));
+  const [added, setAdded] = useState(false);
+  const variant = configuration.variants.find(item => configuration.axes.every(axis => item[axis.key] === selection[axis.key]));
+  const addSelected = () => {
+    if (!variant) return;
+    onAdd(variant);
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 1800);
+  };
+  return <>
+    <PageHeader cartCount={cartCount} onOpenBag={onOpenBag}/>
+    <main className="productPage configuredProductPage">
+      <div className="productPageImage"><img src={A(product.img)} alt={product.name}/></div>
+      <div className="productPageCopy">
+        <a className="scentBackLink" href={P('/shop')}>← Back to all products</a>
+        <p className="eyebrow">AFRIESSENCE / {product.cat}</p>
+        <h1>{product.name}</h1>
+        <p className="productLead">{product.desc}</p>
+        <div className="productVariantSelectors">
+          {configuration.axes.map(axis => <fieldset className="productVariantGroup" key={axis.key}>
+            <legend>{axis.label}</legend>
+            <div className={`productVariantChoices${axis.key === 'blend' ? ' teaBlendChoices' : ''}`}>
+              {axis.values.map(option => <button type="button" key={option.value} className={`productVariantChoice${selection[axis.key] === option.value ? ' selected' : ''}${option.color ? ' hasSwatch' : ''}`} onClick={() => setSelection(current => ({...current, [axis.key]: option.value}))} aria-pressed={selection[axis.key] === option.value}>
+                {option.color && <i className="variantSwatch" style={{'--variant-swatch': option.color}} aria-hidden="true"/>}
+                <span>{option.label}</span>
+                {option.detail && <small>{option.detail}</small>}
+              </button>)}
+            </div>
+          </fieldset>)}
+        </div>
+        {variant && <p className="productPrice configuredProductPrice"><PriceDisplay amount={variant.price}/></p>}
+        {configuration.note && <p className="productHealthNote">{configuration.note}</p>}
+        <div className="longStory">
+          <h2>Choose your ritual</h2>
+          <p>{configuration.story}</p>
+        </div>
+        <button className="btn dark" onClick={addSelected} disabled={!variant}>{added ? 'Added to bag' : 'Add selected option to bag'} <Plus/></button>
+      </div>
+    </main>
+    <footer><a className="logo" href={P('/')}><img src={A('logo-transparent-trim.png')} alt="AfriEssence"/></a><p>Restore your Confidence</p></footer>
+  </>;
 }
 
 function ProductPage({product, onAdd, cartCount, onOpenBag}) {
@@ -526,6 +693,9 @@ function ProductPage({product, onAdd, cartCount, onOpenBag}) {
     </>;
   }
 
+  const configuration = productConfigurations[product.slug];
+  if (configuration) return <ConfiguredProductPage product={product} configuration={configuration} onAdd={onAdd} cartCount={cartCount} onOpenBag={onOpenBag}/>;
+
   return <>
     <PageHeader cartCount={cartCount} onOpenBag={onOpenBag}/>
     <main className="productPage">
@@ -565,8 +735,8 @@ function InnerPage({type, onAdd, cartCount, onOpenBag}) {
         {products.map(product => isAllScentedBodyOil(product)
           ? <ScentedBodyOilCard product={product} key={product.slug}/>
           : <article className="card" key={product.slug}>
-            <div className="productImg"><img src={A(product.img)} alt={product.name} loading="lazy" decoding="async"/><button className="quick" onClick={() => onAdd(product)}>Add to bag <Plus/></button></div>
-            <div className="cardInfo"><h3>{product.name}</h3><PriceDisplay amount={product.price}/></div>
+            <div className="productImg"><img src={A(product.img)} alt={product.name} loading="lazy" decoding="async"/>{product.isNew && <span className="newProductBadge">Just added</span>}{productConfigurations[product.slug] ? <a className="quick" href={P('/product/' + product.slug)}>Choose options <ArrowUpRight/></a> : <button className="quick" onClick={() => onAdd(product)}>Add to bag <Plus/></button>}</div>
+            <div className="cardInfo"><h3>{product.name}</h3><PriceDisplay amount={product.price} prefix={product.pricePrefix}/></div>
             <p>{product.desc}</p>
             <a className="view" href={P('/product/' + product.slug)}>View product <ArrowUpRight/></a>
           </article>)}
@@ -647,6 +817,19 @@ function WellnessPage({onAdd, cartCount, onOpenBag}) {
             <a className="textLink" href={P('/product/herbal-teas')}>View product details <ArrowUpRight/></a>
           </div>
         </div>
+      </section>
+
+      <section className="functionalTeaCollection">
+        <p className="eyebrow">NEW / FUNCTIONAL TEA BLENDS</p>
+        <h2>Find a blend<br/><i>for your moment.</i></h2>
+        <p className="functionalTeaIntro">Choose a cycle-aware or evening blend. These are general wellness teas, not treatments or a substitute for medical advice.</p>
+        <div className="functionalTeaGrid">
+          {functionalTeaVariants.map(blend => <article className="functionalTeaCard" key={blend.slug}>
+            <img src={A(blend.img)} alt="AfriEssence loose herbal tea sachets" loading="lazy" decoding="async"/>
+            <div><h3>{blend.scentName}</h3><p>{blend.desc}</p><PriceDisplay amount={blend.price}/><button className="btn dark" onClick={() => onAdd(blend)}>Add blend <Plus/></button></div>
+          </article>)}
+        </div>
+        <a className="textLink" href={P('/product/functional-herbal-tea-blends')}>Explore blend details <ArrowUpRight/></a>
       </section>
 
       <section className="teaRitualSteps">
@@ -758,4 +941,4 @@ function App(){const[pathname,setPathname]=useState(()=>routePathFromLocation(wi
 useEffect(()=>{const onPopState=()=>setPathname(routePathFromLocation(window.location.pathname));window.addEventListener('popstate',onPopState);return()=>window.removeEventListener('popstate',onPopState)},[]);
 useEffect(()=>{const onInternalLinkClick=event=>{if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;const target=event.target instanceof Element?event.target:null;const anchor=target?.closest('a[href]');if(!anchor||anchor.hasAttribute('download')||(anchor.target&&anchor.target!=='_self'))return;const url=new URL(anchor.href,window.location.href);if(url.origin!==window.location.origin||!isWithinAppBase(url.pathname)||/\.[a-z0-9]+$/i.test(url.pathname))return;if(url.pathname===window.location.pathname&&url.search===window.location.search&&url.hash){return}if(url.pathname===window.location.pathname&&url.search===window.location.search&&url.hash===window.location.hash){event.preventDefault();return}event.preventDefault();window.history.pushState({},'',`${url.pathname}${url.search}${url.hash}`);setPathname(routePathFromLocation(url.pathname))};document.addEventListener('click',onInternalLinkClick);return()=>document.removeEventListener('click',onInternalLinkClick)},[]);
 useEffect(()=>{if(loading)return;const hash=window.location.hash;if(hash){let id=hash.slice(1);try{id=decodeURIComponent(id)}catch{}document.getElementById(id)?.scrollIntoView()}else{window.scrollTo(0,0)}},[loading,pathname]);
-useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>30);window.addEventListener('scroll',onScroll);return()=>window.removeEventListener('scroll',onScroll)},[]);useEffect(()=>{const move=(x,y)=>{document.documentElement.style.setProperty('--sensor-x',`${x}px`);document.documentElement.style.setProperty('--sensor-y',`${y}px`)};const pointer=e=>move((e.clientX/window.innerWidth-.5)*8,(e.clientY/window.innerHeight-.5)*8);const orient=e=>move((e.gamma||0)/8,(e.beta||0)/10);window.addEventListener('pointermove',pointer,{passive:true});window.addEventListener('deviceorientation',orient,{passive:true});return()=>{window.removeEventListener('pointermove',pointer);window.removeEventListener('deviceorientation',orient)}},[]);useEffect(()=>{try{window.localStorage.setItem('afriessence-cart',JSON.stringify(cart))}catch{}},[cart]);if(loading)return <Loader/>;const add=p=>{setCart(current=>[...current,p]);setBag(true)};const removeFromBag=index=>setCart(current=>current.filter((_,i)=>i!==index));const checkoutHref=checkoutUrlFor(cart);const cartDrawer=bag?<CartDrawer cart={cart} onClose={()=>setBag(false)} onRemove={removeFromBag} checkoutHref={checkoutHref}/>:null;const productSlug=pathname.startsWith('/product/')?pathname.slice('/product/'.length):null;const productPage=products.find(p=>p.slug===productSlug);const journalSlug=pathname.startsWith('/journal/')?pathname.slice('/journal/'.length):null;const journalArticle=journalArticles.find(article=>article.slug===journalSlug);if(productPage)return <><ProductPage product={productPage} onAdd={add} cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;if(journalArticle)return <><JournalArticlePage article={journalArticle} cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;if(pathname==='/wellness')return <><WellnessPage onAdd={add} cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;if(['/shop','/about','/journal','/contact'].includes(pathname))return <><InnerPage type={pathname.slice(1)} onAdd={add} cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;if(pathname!=='/')return <><NotFoundPage cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;const shown=filter==='ALL'?products:products.filter(p=>p.cat===filter);return <><div className="holidayBanner" role="status"><span className="holidaySparkle" aria-hidden="true">✦</span><span><strong>AFRIESSENCE CHRISTMAS SALE</strong><i>25% OFF ALL PRODUCTS · DEC 21–23</i></span><span className="holidaySparkle" aria-hidden="true">✦</span></div><header className={`siteHeader homeHeader ${scrolled ? 'scrolled' : ''}`}><a className="logo" href="#top"><img src={A('logo-transparent-trim.png')} alt="AfriEssence"/></a><nav>{['HOME','SHOP','WELLNESS','ABOUT','JOURNAL','CONTACT'].map(x=><a href={P(x==='HOME'?'/':x==='SHOP'?'/shop':x==='WELLNESS'?'/wellness':x==='ABOUT'?'/about':x==='JOURNAL'?'/journal':'/contact')}>{x}</a>)}</nav><div className="actions"><button aria-label="Search"><Search/></button><button aria-label="Account"><UserRound/></button><button className="bag" onClick={()=>setBag(true)} aria-label="Shopping bag"><ShoppingBag/><b>{cart.length}</b></button><button className="men" onClick={()=>setMenu(!menu)}><Menu/></button></div></header>{menu&&<div className="mobileMenu"><button onClick={()=>setMenu(false)}><X/></button>{['HOME','SHOP','WELLNESS','ABOUT','JOURNAL','CONTACT'].map(x=><a href={P(x==='HOME'?'/':x==='SHOP'?'/shop':x==='WELLNESS'?'/wellness':x==='ABOUT'?'/about':x==='JOURNAL'?'/journal':'/contact')} onClick={()=>setMenu(false)}>{x}</a>)}</div>}<main id="top"><section className="hero holidayHero"><div className="heroCopy"><p className="eyebrow pricePromise holidayEyebrow"><span>THE SEASON OF GIVING</span> &nbsp;·&nbsp; AFRIESSENCE CHRISTMAS SALE</p><h1>A season of<br/><i>giving &amp; glow.</i></h1><p className="lead">Celebrate the season with thoughtful rituals for skin, hair and everyday radiance.</p><div><a className="btn dark" href="#shop">Explore the collection <ArrowUpRight/></a><a className="textLink" href="#holiday-update">See sale details</a></div><ChristmasSaleCountdown/><span className="holidayFootnote">A little more glow, wrapped with care.</span></div><div className="holidaySeal" aria-hidden="true"><span>GLOW</span><b>✦</b><small>GIVE JOY</small></div></section><section className="marquee holidayMarquee"><span>Give a little glow</span><span>✦</span><span>Made for your ritual</span><span>✦</span><span>Celebrate the season</span></section><section id="shop" className="collection"><div className="sectionHead"><div><p className="eyebrow">THE COLLECTION / {String(products.length).padStart(2,'0')}</p><h2>Beauty, in its<br/><i>many rituals.</i></h2></div><p id="holiday-update">Discover thoughtful essentials for hair, body, skin and everyday radiance. Enjoy 25% off all products during the Christmas sale, December 21–23.</p></div><div className="filters">{['ALL','BODY','HAIR','SKIN','CLEANSING','RADIANCE','WELLNESS'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div><div className="grid">{shown.map(p=>isAllScentedBodyOil(p)?<ScentedBodyOilCard product={p} key={p.slug} showStory/>:<article className="card" key={p.slug}><div className="productImg"><img src={A(p.img)} alt={p.name} loading="lazy" decoding="async"/><button className="quick" onClick={()=>add(p)}>Add to bag <Plus/></button></div><div className="cardInfo"><div><h3>{p.name}</h3><p>{p.desc}</p><details className="storyDetails"><summary>Creation story</summary><p>{stories[p.slug]}</p><a className="storyRead" href={P('/product/'+p.slug)}>Read the full story <ArrowUpRight/></a></details></div><PriceDisplay amount={p.price}/></div><a className="view" href={P('/product/'+p.slug)}>View product <ArrowUpRight/></a></article>)}</div></section><section id="about" className="story"><div className="storyImg"><img src={A('baovera-model.jpg')}/></div><div className="storyCopy"><p className="eyebrow">THE AFRIESSENCE PHILOSOPHY</p><h2>Rooted in nature.<br/><i>Crafted for radiance.</i></h2><p>AfriEssence is an invitation to slow down and return to yourself. Inspired by the richness of Africa and the quiet intelligence of nature, we create modern rituals that make everyday care feel extraordinary.</p><a className="textLink" href={P('/about')}>Our story <ArrowUpRight/></a></div></section><section id="journey" className="journey"><div><p className="eyebrow">THE AFRIESSENCE JOURNEY</p><h2>From our roots<br/><i>to your ritual.</i></h2><p>Born from a love of African botanicals and modern self-care, AfriEssence is a journey of discovery. Every blend is made to bring you closer to nature, and closer to yourself.</p><a className="textLink" href={P('/about')}>Read our story <ArrowUpRight/></a></div><div className="journeySteps"><div><b>01</b><span>ROOTED</span><p>Inspired by the richness of the continent.</p></div><div><b>02</b><span>CRAFTED</span><p>Thoughtful formulas for modern rituals.</p></div><div><b>03</b><span>RADIANT</span><p>Made to reveal your everyday glow.</p></div></div></section><section id="rituals" className="rituals"><div className="ritualImg"><img src={A('black-luxe-cleanser-editorial-final.jpg')} alt="AfriEssence Black Luxe Soap in a clear jar"/></div><div className="ritualCopy"><p className="eyebrow">A DAILY MOMENT</p><h2>Morning<br/><i>rituals.</i></h2><p>Begin softly with Black Luxe Soap. Cleanse, nourish and let a little light in before the day begins.</p><div className="ritualList"><span><b>01</b> Cleanse with intention</span><span><b>02</b> Nourish your skin</span><span><b>03</b> Seal in your radiance</span></div><a className="btn dark" href="#shop">Build your ritual <ArrowUpRight/></a></div></section><section id="wellness" className="wellness"><div className="wellnessVisual"><img src={A('herbal-tea-sachet-editorial.jpg')} alt="A single herbal tea sachet for a quiet tea ritual" loading="lazy" decoding="async"/><span className="wellnessIndex">01 / HERBAL TEAS</span></div><div className="wellnessCopy"><p className="eyebrow">WELLNESS / MAKE SPACE TO PAUSE</p><h2>A quieter<br/><i>kind of ritual.</i></h2><p>Settle into the day with a cup of AfriEssence Herbal Teas. A simple botanical infusion, made for a moment to pause, sip and return to yourself.</p><div className="wellnessProduct"><div><span>THE WELLNESS EDIT</span><h3>Herbal Teas</h3></div><PriceDisplay amount={1500}/></div><div className="wellnessActions"><button className="btn dark" onClick={()=>add(products.find(p=>p.slug==='herbal-teas'))}>Add Herbal Teas <Plus/></button><a className="textLink" href={P('/wellness')}>Explore Wellness <ArrowUpRight/></a></div></div></section><section className="quote"><p className="eyebrow">A NOTE FROM OUR COMMUNITY</p><blockquote>“A beautiful new ritual<br/> in my everyday routine.”</blockquote><span>— AMARA K. / VERIFIED CUSTOMER</span></section><section className="glowEdit"><p className="eyebrow">THE GLOW EDIT / WHY AFRIESSENCE</p><h2>Small moments.<br/><i>Lasting radiance.</i></h2><div className="glowCards"><div><span>01</span><h3>Nourish</h3><p>Rich textures that leave skin and hair feeling cared for, never coated.</p></div><div><span>02</span><h3>Layer</h3><p>Build a personal signature with oils, fragrance and luminous finishes.</p></div><div><span>03</span><h3>Glow</h3><p>Let your natural beauty take the room, softly and confidently.</p></div></div><a className="btn dark" href="#shop">Find your glow <ArrowUpRight/></a></section><section className="ingredients"><div className="ingredientsIntro"><p className="eyebrow">THE INGREDIENT EDIT</p><h2>Nature,<br/><i>considered.</i></h2><p>We look to the earth for what works beautifully. Familiar botanicals, considered carefully, blended for modern skin and hair.</p><a className="textLink" href="#shop">Explore ingredients <ArrowUpRight/></a></div><div className="ingredientTiles"><div><span>01</span><h3>Baobab</h3><p>Rich, nourishing and deeply connected to African soil.</p></div><div><span>02</span><h3>Shea</h3><p>A velvety botanical butter for comfort and care.</p></div><div><span>03</span><h3>Botanicals</h3><p>Plant-powered notes that turn care into ritual.</p></div></div></section><section id="journal" className="journal"><div className="journalHead"><div><p className="eyebrow">THE AFRIESSENCE JOURNAL</p><h2>Notes on<br/><i>radiance.</i></h2></div><p>Thoughts, rituals and small discoveries for a more beautiful everyday.</p></div><div className="journalGrid">{journalArticles.slice(0,3).map(article=><article key={article.slug}><div><a href={P('/journal/'+article.slug)}><img src={A(article.img)} alt={article.title} loading="lazy"/></a></div><span>{article.category} / {article.readTime}</span><h3><a href={P('/journal/'+article.slug)}>{article.title}</a></h3><p className="journalExcerpt">{article.intro}</p><a className="journalRead" href={P('/journal/'+article.slug)}>Read story <ArrowUpRight/></a></article>)}</div><a className="journalAllLink" href={P('/journal')}>Explore all journal stories <ArrowUpRight/></a></section><section className="newsletter"><p className="eyebrow">STAY IN THE GLOW</p><h2>Join the <i>radiance.</i></h2><p>New rituals, beauty stories and a little more light in your inbox.</p><form onSubmit={e=>e.preventDefault()}><input placeholder="Your email address" type="email"/><button className="btn dark">Subscribe <ArrowUpRight/></button></form></section></main><footer><div><a className="logo" href={P('/')}><img src={A('logo-transparent-trim.png')} alt="AfriEssence"/></a><p>Restore your Confidence</p></div><div className="footlinks"><a href={P('/shop')}>Shop</a><a href={P('/wellness')}>Wellness</a><a href={P('/about')}>About</a><a href={P('/journal')}>Journal</a><a href={P('/contact')}>Contact</a></div><div className="social"><a className="social3d" href="https://instagram.com/afri.essence__" target="_blank" rel="noreferrer"><Camera/> Instagram <b>@afri.essence__</b></a><a className="social3d" href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle/> WhatsApp <b>{WHATSAPP_NUMBER}</b></a><a className="social3d" href="https://tiktok.com/@afriessenceholistics" target="_blank" rel="noreferrer"><span className="tik">♪</span> TikTok <b>@afriessenceholistics</b></a><span>@2026 SYNQ Technological Services</span></div></footer>{cartDrawer}</>};createRoot(document.getElementById('root')).render(<App/>);
+useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>30);window.addEventListener('scroll',onScroll);return()=>window.removeEventListener('scroll',onScroll)},[]);useEffect(()=>{const move=(x,y)=>{document.documentElement.style.setProperty('--sensor-x',`${x}px`);document.documentElement.style.setProperty('--sensor-y',`${y}px`)};const pointer=e=>move((e.clientX/window.innerWidth-.5)*8,(e.clientY/window.innerHeight-.5)*8);const orient=e=>move((e.gamma||0)/8,(e.beta||0)/10);window.addEventListener('pointermove',pointer,{passive:true});window.addEventListener('deviceorientation',orient,{passive:true});return()=>{window.removeEventListener('pointermove',pointer);window.removeEventListener('deviceorientation',orient)}},[]);useEffect(()=>{try{window.localStorage.setItem('afriessence-cart',JSON.stringify(cart))}catch{}},[cart]);if(loading)return <Loader/>;const add=p=>{setCart(current=>[...current,p]);setBag(true)};const removeFromBag=index=>setCart(current=>current.filter((_,i)=>i!==index));const checkoutHref=checkoutUrlFor(cart);const cartDrawer=bag?<CartDrawer cart={cart} onClose={()=>setBag(false)} onRemove={removeFromBag} checkoutHref={checkoutHref}/>:null;const productSlug=pathname.startsWith('/product/')?pathname.slice('/product/'.length):null;const productPage=products.find(p=>p.slug===productSlug);const journalSlug=pathname.startsWith('/journal/')?pathname.slice('/journal/'.length):null;const journalArticle=journalArticles.find(article=>article.slug===journalSlug);if(productPage)return <><ProductPage product={productPage} onAdd={add} cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;if(journalArticle)return <><JournalArticlePage article={journalArticle} cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;if(pathname==='/wellness')return <><WellnessPage onAdd={add} cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;if(['/shop','/about','/journal','/contact'].includes(pathname))return <><InnerPage type={pathname.slice(1)} onAdd={add} cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;if(pathname!=='/')return <><NotFoundPage cartCount={cart.length} onOpenBag={()=>setBag(true)}/>{cartDrawer}</>;const shown=filter==='ALL'?products:products.filter(p=>p.cat===filter);return <><div className="holidayBanner" role="status"><span className="holidaySparkle" aria-hidden="true">✦</span><span><strong>AFRIESSENCE CHRISTMAS SALE</strong><i>25% OFF ALL PRODUCTS · DEC 21–23</i></span><span className="holidaySparkle" aria-hidden="true">✦</span></div><header className={`siteHeader homeHeader ${scrolled ? 'scrolled' : ''}`}><a className="logo" href="#top"><img src={A('logo-transparent-trim.png')} alt="AfriEssence"/></a><nav>{['HOME','SHOP','WELLNESS','ABOUT','JOURNAL','CONTACT'].map(x=><a href={P(x==='HOME'?'/':x==='SHOP'?'/shop':x==='WELLNESS'?'/wellness':x==='ABOUT'?'/about':x==='JOURNAL'?'/journal':'/contact')}>{x}</a>)}</nav><div className="actions"><button aria-label="Search"><Search/></button><button aria-label="Account"><UserRound/></button><button className="bag" onClick={()=>setBag(true)} aria-label="Shopping bag"><ShoppingBag/><b>{cart.length}</b></button><button className="men" onClick={()=>setMenu(!menu)}><Menu/></button></div></header>{menu&&<div className="mobileMenu"><button onClick={()=>setMenu(false)}><X/></button>{['HOME','SHOP','WELLNESS','ABOUT','JOURNAL','CONTACT'].map(x=><a href={P(x==='HOME'?'/':x==='SHOP'?'/shop':x==='WELLNESS'?'/wellness':x==='ABOUT'?'/about':x==='JOURNAL'?'/journal':'/contact')} onClick={()=>setMenu(false)}>{x}</a>)}</div>}<main id="top"><section className="hero holidayHero"><div className="heroCopy"><p className="eyebrow pricePromise holidayEyebrow"><span>THE SEASON OF GIVING</span> &nbsp;·&nbsp; AFRIESSENCE CHRISTMAS SALE</p><h1>A season of<br/><i>giving &amp; glow.</i></h1><p className="lead">Celebrate the season with thoughtful rituals for skin, hair and everyday radiance.</p><div><a className="btn dark" href="#shop">Explore the collection <ArrowUpRight/></a><a className="textLink" href="#holiday-update">See sale details</a></div><ChristmasSaleCountdown/><span className="holidayFootnote">A little more glow, wrapped with care.</span></div><div className="holidaySeal" aria-hidden="true"><span>GLOW</span><b>✦</b><small>GIVE JOY</small></div></section><section className="marquee holidayMarquee"><span>Give a little glow</span><span>✦</span><span>Made for your ritual</span><span>✦</span><span>Celebrate the season</span></section><section id="shop" className="collection"><div className="sectionHead"><div><p className="eyebrow">THE COLLECTION / {String(products.length).padStart(2,'0')}</p><h2>Beauty, in its<br/><i>many rituals.</i></h2></div><p id="holiday-update">Discover thoughtful essentials for hair, body, skin and everyday radiance. Enjoy 25% off all products during the Christmas sale, December 21–23.</p></div><div className="filters">{['ALL','BODY','HAIR','SKIN','CLEANSING','RADIANCE','WELLNESS'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div><div className="grid">{shown.map(p=>isAllScentedBodyOil(p)?<ScentedBodyOilCard product={p} key={p.slug} showStory/>:<article className="card" key={p.slug}><div className="productImg"><img src={A(p.img)} alt={p.name} loading="lazy" decoding="async"/>{p.isNew && <span className="newProductBadge">Just added</span>}{productConfigurations[p.slug] ? <a className="quick" href={P('/product/'+p.slug)}>Choose options <ArrowUpRight/></a> : <button className="quick" onClick={()=>add(p)}>Add to bag <Plus/></button>}</div><div className="cardInfo"><div><h3>{p.name}</h3><p>{p.desc}</p><details className="storyDetails"><summary>Creation story</summary><p>{stories[p.slug]}</p><a className="storyRead" href={P('/product/'+p.slug)}>Read the full story <ArrowUpRight/></a></details></div><PriceDisplay amount={p.price} prefix={p.pricePrefix}/></div><a className="view" href={P('/product/'+p.slug)}>View product <ArrowUpRight/></a></article>)}</div></section><section id="about" className="story"><div className="storyImg"><img src={A('baovera-model.jpg')}/></div><div className="storyCopy"><p className="eyebrow">THE AFRIESSENCE PHILOSOPHY</p><h2>Rooted in nature.<br/><i>Crafted for radiance.</i></h2><p>AfriEssence is an invitation to slow down and return to yourself. Inspired by the richness of Africa and the quiet intelligence of nature, we create modern rituals that make everyday care feel extraordinary.</p><a className="textLink" href={P('/about')}>Our story <ArrowUpRight/></a></div></section><section id="journey" className="journey"><div><p className="eyebrow">THE AFRIESSENCE JOURNEY</p><h2>From our roots<br/><i>to your ritual.</i></h2><p>Born from a love of African botanicals and modern self-care, AfriEssence is a journey of discovery. Every blend is made to bring you closer to nature, and closer to yourself.</p><a className="textLink" href={P('/about')}>Read our story <ArrowUpRight/></a></div><div className="journeySteps"><div><b>01</b><span>ROOTED</span><p>Inspired by the richness of the continent.</p></div><div><b>02</b><span>CRAFTED</span><p>Thoughtful formulas for modern rituals.</p></div><div><b>03</b><span>RADIANT</span><p>Made to reveal your everyday glow.</p></div></div></section><section id="rituals" className="rituals"><div className="ritualImg"><img src={A('black-luxe-cleanser-editorial-final.jpg')} alt="AfriEssence Black Luxe Soap in a clear jar"/></div><div className="ritualCopy"><p className="eyebrow">A DAILY MOMENT</p><h2>Morning<br/><i>rituals.</i></h2><p>Begin softly with Black Luxe Soap. Cleanse, nourish and let a little light in before the day begins.</p><div className="ritualList"><span><b>01</b> Cleanse with intention</span><span><b>02</b> Nourish your skin</span><span><b>03</b> Seal in your radiance</span></div><a className="btn dark" href="#shop">Build your ritual <ArrowUpRight/></a></div></section><section id="wellness" className="wellness"><div className="wellnessVisual"><img src={A('herbal-tea-sachet-editorial.jpg')} alt="A single herbal tea sachet for a quiet tea ritual" loading="lazy" decoding="async"/><span className="wellnessIndex">01 / HERBAL TEAS</span></div><div className="wellnessCopy"><p className="eyebrow">WELLNESS / MAKE SPACE TO PAUSE</p><h2>A quieter<br/><i>kind of ritual.</i></h2><p>Settle into the day with a cup of AfriEssence Herbal Teas. A simple botanical infusion, made for a moment to pause, sip and return to yourself.</p><div className="wellnessProduct"><div><span>THE WELLNESS EDIT</span><h3>Herbal Teas</h3></div><PriceDisplay amount={1500}/></div><div className="wellnessActions"><button className="btn dark" onClick={()=>add(products.find(p=>p.slug==='herbal-teas'))}>Add Herbal Teas <Plus/></button><a className="textLink" href={P('/wellness')}>Explore Wellness <ArrowUpRight/></a></div></div></section><section className="quote"><p className="eyebrow">A NOTE FROM OUR COMMUNITY</p><blockquote>“A beautiful new ritual<br/> in my everyday routine.”</blockquote><span>— AMARA K. / VERIFIED CUSTOMER</span></section><section className="glowEdit"><p className="eyebrow">THE GLOW EDIT / WHY AFRIESSENCE</p><h2>Small moments.<br/><i>Lasting radiance.</i></h2><div className="glowCards"><div><span>01</span><h3>Nourish</h3><p>Rich textures that leave skin and hair feeling cared for, never coated.</p></div><div><span>02</span><h3>Layer</h3><p>Build a personal signature with oils, fragrance and luminous finishes.</p></div><div><span>03</span><h3>Glow</h3><p>Let your natural beauty take the room, softly and confidently.</p></div></div><a className="btn dark" href="#shop">Find your glow <ArrowUpRight/></a></section><section className="ingredients"><div className="ingredientsIntro"><p className="eyebrow">THE INGREDIENT EDIT</p><h2>Nature,<br/><i>considered.</i></h2><p>We look to the earth for what works beautifully. Familiar botanicals, considered carefully, blended for modern skin and hair.</p><a className="textLink" href="#shop">Explore ingredients <ArrowUpRight/></a></div><div className="ingredientTiles"><div><span>01</span><h3>Baobab</h3><p>Rich, nourishing and deeply connected to African soil.</p></div><div><span>02</span><h3>Shea</h3><p>A velvety botanical butter for comfort and care.</p></div><div><span>03</span><h3>Botanicals</h3><p>Plant-powered notes that turn care into ritual.</p></div></div></section><section id="journal" className="journal"><div className="journalHead"><div><p className="eyebrow">THE AFRIESSENCE JOURNAL</p><h2>Notes on<br/><i>radiance.</i></h2></div><p>Thoughts, rituals and small discoveries for a more beautiful everyday.</p></div><div className="journalGrid">{journalArticles.slice(0,3).map(article=><article key={article.slug}><div><a href={P('/journal/'+article.slug)}><img src={A(article.img)} alt={article.title} loading="lazy"/></a></div><span>{article.category} / {article.readTime}</span><h3><a href={P('/journal/'+article.slug)}>{article.title}</a></h3><p className="journalExcerpt">{article.intro}</p><a className="journalRead" href={P('/journal/'+article.slug)}>Read story <ArrowUpRight/></a></article>)}</div><a className="journalAllLink" href={P('/journal')}>Explore all journal stories <ArrowUpRight/></a></section><section className="newsletter"><p className="eyebrow">STAY IN THE GLOW</p><h2>Join the <i>radiance.</i></h2><p>New rituals, beauty stories and a little more light in your inbox.</p><form onSubmit={e=>e.preventDefault()}><input placeholder="Your email address" type="email"/><button className="btn dark">Subscribe <ArrowUpRight/></button></form></section></main><footer><div><a className="logo" href={P('/')}><img src={A('logo-transparent-trim.png')} alt="AfriEssence"/></a><p>Restore your Confidence</p></div><div className="footlinks"><a href={P('/shop')}>Shop</a><a href={P('/wellness')}>Wellness</a><a href={P('/about')}>About</a><a href={P('/journal')}>Journal</a><a href={P('/contact')}>Contact</a></div><div className="social"><a className="social3d" href="https://instagram.com/afri.essence__" target="_blank" rel="noreferrer"><Camera/> Instagram <b>@afri.essence__</b></a><a className="social3d" href={WHATSAPP_LINK} target="_blank" rel="noreferrer"><MessageCircle/> WhatsApp <b>{WHATSAPP_NUMBER}</b></a><a className="social3d" href="https://tiktok.com/@afriessenceholistics" target="_blank" rel="noreferrer"><span className="tik">♪</span> TikTok <b>@afriessenceholistics</b></a><span>@2026 SYNQ Technological Services</span></div></footer>{cartDrawer}</>};createRoot(document.getElementById('root')).render(<App/>);

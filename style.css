@@ -1407,3 +1407,86 @@ footer::after {
   .innerGrid .cardInfo {flex-direction:column;align-items:center;gap:7px}
   .innerGrid .cardInfo > .priceDisplay {margin-left:0;align-self:center;justify-content:center}
 }
+
+/* New arrivals and configurable product options. */
+.newProductBadge {
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:2;
+  padding:7px 11px;
+  border:1px solid #d7b86a;
+  background:#f7f1e7ed;
+  color:var(--holiday-pine);
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.pricePrefix {font:500 .7em/1 'DM Sans',sans-serif;color:#75675b;white-space:nowrap}
+.configuredProductPage {align-items:start}
+.configuredProductPage .productPageCopy {padding:15px 0 30px}
+.configuredProductPage .scentBackLink {margin-bottom:27px}
+.productVariantSelectors {display:grid;gap:20px;margin:27px 0 10px}
+.productVariantGroup {min-width:0;margin:0;padding:0;border:0}
+.productVariantGroup legend {margin-bottom:10px;color:#76675b;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.productVariantChoices {display:flex;flex-wrap:wrap;gap:8px}
+.productVariantChoice {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:42px;
+  padding:10px 13px;
+  border:1px solid #d5c8b8;
+  background:#f8f4ed;
+  color:var(--ink);
+  text-align:left;
+  font-size:11px;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.productVariantChoice:hover {transform:translateY(-1px);border-color:#9d805b}
+.productVariantChoice.selected {border-color:var(--holiday-pine);background:#e7ecdf;box-shadow:inset 0 0 0 1px var(--holiday-pine)}
+.productVariantChoice small {display:block;flex-basis:100%;color:#75675b;font-size:10px;line-height:1.5}
+.productVariantChoice:has(small) {flex-wrap:wrap;justify-content:flex-start;align-items:flex-start}
+.teaBlendChoices {display:grid;grid-template-columns:1fr;gap:9px}
+.teaBlendChoices .productVariantChoice {display:grid;grid-template-columns:1fr;text-align:left;padding:13px 15px}
+.variantSwatch {display:inline-block;flex:0 0 13px;width:13px;height:13px;border:1px solid #fff;outline:1px solid #bcae9f;border-radius:50%;background:var(--variant-swatch)}
+.configuredProductPrice {margin-top:17px}
+.productHealthNote {margin:12px 0 0;color:#75675b;font-size:10px;line-height:1.6}
+.configuredProductPage .longStory {margin-top:26px}
+.configuredProductPage .btn:disabled {opacity:.5;cursor:not-allowed}
+@media(max-width:700px) {
+  .configuredProductPage .productPageImage {height:390px}
+  .configuredProductPage .productPageCopy {padding:0 0 25px}
+  .productVariantSelectors {text-align:left}
+  .productVariantGroup {text-align:left}
+  .productVariantGroup legend {text-align:left}
+  .productVariantChoices {justify-content:flex-start}
+  .configuredProductPage .productHealthNote {text-align:left}
+  .configuredProductPage .productPageCopy .btn {max-width:100%;justify-content:center;font-size:9px}
+}
+.productImg > .quick {position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:11px 14px;border:1px solid #fff8;background:#f3eee7ed;color:var(--ink);white-space:nowrap;text-transform:uppercase;font-size:9px;letter-spacing:.12em}
+.productImg > .quick:hover {transform:translateX(-50%) translateY(-2px)}
+.functionalTeaCollection {padding:100px 7vw;text-align:center;background:#eee8df}
+.functionalTeaCollection h2 {margin:0;font:400 clamp(38px,5vw,62px)/1 'Playfair Display';color:var(--holiday-pine)}
+.functionalTeaIntro {max-width:570px;margin:18px auto 38px;color:#75675b;line-height:1.7}
+.functionalTeaGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1200px;margin:0 auto 30px;text-align:left}
+.functionalTeaCard {overflow:hidden;background:#f8f4ed;border:1px solid #d8cbb9}
+.functionalTeaCard img {display:block;width:100%;height:200px;object-fit:cover}
+.functionalTeaCard>div {display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:22px}
+.functionalTeaCard h3 {margin:0;font:400 22px/1.15 'Playfair Display';color:var(--holiday-pine)}
+.functionalTeaCard p {min-height:42px;margin:0;color:#75675b;font-size:11px;line-height:1.6}
+.functionalTeaCard .btn {margin-top:4px}
+.functionalTeaCollection>.textLink {margin:0}
+@media(max-width:700px) {
+  .functionalTeaCollection {padding:75px 22px}
+  .functionalTeaGrid {grid-template-columns:1fr;max-width:460px}
+  .functionalTeaCard {display:grid;grid-template-columns:40% 60%;min-height:190px}
+  .functionalTeaCard img {height:100%;min-height:190px}
+  .functionalTeaCard>div {gap:8px;padding:14px 12px}
+  .functionalTeaCard h3 {font-size:18px}
+  .functionalTeaCard p {min-height:0;font-size:10px}
+  .functionalTeaCard .priceDisplay {font-size:12px}
+  .functionalTeaCard .btn {padding:10px 12px;font-size:8px}
+}
