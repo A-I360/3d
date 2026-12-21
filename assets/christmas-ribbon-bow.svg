@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" fill="none">
+  <defs>
+    <linearGradient id="berry" x1="16" y1="18" x2="104" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A34B46"/>
+      <stop offset=".52" stop-color="#813936"/>
+      <stop offset="1" stop-color="#602A2D"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="25" y1="13" x2="96" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3DFAE"/>
+      <stop offset="1" stop-color="#B9924D"/>
+    </linearGradient>
+  </defs>
+  <path d="M54 43C43 53 34 66 25 84L51 70L61 48" fill="url(#berry)" stroke="url(#gold)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M66 43C77 53 86 66 95 84L69 70L59 48" fill="url(#berry)" stroke="url(#gold)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M56 40C44 15 19 9 15 25C11 39 30 50 56 46" fill="url(#berry)" stroke="url(#gold)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M64 40C76 15 101 9 105 25C109 39 90 50 64 46" fill="url(#berry)" stroke="url(#gold)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M58 40C53 36 49 40 50 44C51 49 56 51 60 53C64 51 69 49 70 44C71 40 67 36 62 40L60 42Z" fill="#9A493F" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M24 25C30 21 38 24 43 31M96 25C90 21 82 24 77 31" stroke="#F3DFAE" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+</svg>
