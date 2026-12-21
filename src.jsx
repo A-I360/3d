@@ -72,20 +72,10 @@ const products = [
     img: 'lushwood-body-oil-50ml-editorial.jpg',
   },
   {
-    slug: 'lushwood-body-serum',
-    name: 'Lushwood Body Serum',
-    desc: 'A silky, botanical body serum for a smooth, softly scented finish.',
-    price: 5500,
-    isNew: true,
-    cat: 'BODY',
-    img: 'lushwood-body-serum.jpg',
-  },
-  {
     slug: 'rainbow-collection-body-oil',
     name: 'Rainbow Collection Body Oil',
     desc: 'Six colourful scent stories, from sweet cassis to dark plum.',
-    price: 3500,
-    pricePrefix: 'From',
+    price: 4000,
     isNew: true,
     cat: 'BODY',
     img: 'rainbow-collection-body-oil.jpg',
@@ -147,13 +137,13 @@ const products = [
     img: 'herbal-tea-sachet-editorial.jpg',
   },
   {
-    slug: 'functional-herbal-tea-blends',
-    name: 'Functional Herbal Tea Blends',
+    slug: 'herbal-tea-blends',
+    name: 'Herbal Tea Blends',
     desc: 'Three thoughtfully named blends for cycle-aware and evening rituals.',
-    price: 1500,
+    price: 1250,
     isNew: true,
     cat: 'WELLNESS',
-    img: 'functional-herbal-teas.jpg',
+    img: 'herbal-tea-blends.jpg',
   },
   {
     slug: 'designer-perfume-oils',
@@ -229,34 +219,32 @@ const rainbowOilScents = [
   {slug:'rain-water',name:'Rain Water',color:'#668fa0',colorName:'Blue',description:'A crisp, airy scent reminiscent of clean rain.'},
   {slug:'dark-plum',name:'Dark Plum',color:'#70516d',colorName:'Purple',description:'A deep, softly fruity scent with a velvety finish.'},
 ];
-const rainbowOilSizes = [{value:'30ml',price:3500},{value:'50ml',price:5000}];
-const rainbowOilVariants = rainbowOilScents.flatMap(scent => rainbowOilSizes.map(size => ({
-  slug:`rainbow-collection-body-oil-${scent.slug}-${size.value.toLowerCase()}`,
+const rainbowOilVariants = rainbowOilScents.map(scent => ({
+  slug:`rainbow-collection-body-oil-${scent.slug}`,
   parentSlug:'rainbow-collection-body-oil',
   scent:scent.slug,
   scentName:`${scent.colorName} / ${scent.name}`,
-  name:`Rainbow Collection Body Oil — ${scent.colorName} / ${scent.name} — ${size.value}`,
+  name:`Rainbow Collection Body Oil — ${scent.colorName} / ${scent.name}`,
   desc:scent.description,
-  size:size.value,
-  price:size.price,
+  price:4000,
   cat:'BODY',
   img:'rainbow-collection-body-oil.jpg',
-})));
-const functionalTeaBlends = [
+}));
+const herbalTeaBlends = [
   {slug:'pcos-wellness',name:'PCOS Wellness Blend',description:'A gentle botanical cup for a considered, cycle-aware wellness routine.'},
   {slug:'period-comfort',name:'Period Comfort Blend',description:'A warming cup to accompany a slower, more comfortable-feeling period ritual.'},
   {slug:'night-calm',name:'Calming Night-Time Blend',description:'A soothing evening infusion to help make room for a quiet wind-down.'},
 ];
-const functionalTeaVariants = functionalTeaBlends.map(blend => ({
-  slug:`functional-herbal-tea-blends-${blend.slug}`,
-  parentSlug:'functional-herbal-tea-blends',
+const herbalTeaVariants = herbalTeaBlends.map(blend => ({
+  slug:`herbal-tea-blends-${blend.slug}`,
+  parentSlug:'herbal-tea-blends',
   blend:blend.slug,
   scentName:blend.name,
   name:`${blend.name} Herbal Tea`,
   desc:blend.description,
-  price:1500,
+  price:1250,
   cat:'WELLNESS',
-  img:'functional-herbal-teas.jpg',
+  img:'herbal-tea-blends.jpg',
 }));
 const perfumeOilScents = [
   {slug:'oud-maracuja',name:'Oud Maracuja'},
@@ -278,18 +266,16 @@ const designerPerfumeVariants = perfumeOilScents.flatMap(scent => perfumeOilSize
   cat:'RADIANCE',
   img:'designer-perfume-oils.jpg',
 })));
-const cartProducts = [...products, ...scentedBodyOilProducts, ...rainbowOilVariants, ...functionalTeaVariants, ...designerPerfumeVariants];
+const cartProducts = [...products, ...scentedBodyOilProducts, ...rainbowOilVariants, ...herbalTeaVariants, ...designerPerfumeVariants];
 const productConfigurations = {
   'rainbow-collection-body-oil': {
-    axes:[
-      {key:'scent',label:'Choose your colour + scent',values:rainbowOilScents.map(scent=>({value:scent.slug,label:`${scent.colorName} · ${scent.name}`,color:scent.color}))},
-      {key:'size',label:'Choose a size',values:rainbowOilSizes.map(size=>({value:size.value,label:size.value}))},
-    ], variants:rainbowOilVariants,
+    axes:[{key:'scent',label:'Choose your colour + scent',values:rainbowOilScents.map(scent=>({value:scent.slug,label:`${scent.colorName} · ${scent.name}`,color:scent.color}))}],
+    variants:rainbowOilVariants,
     story:'Choose a shade for the mood: Sweet Cassis, Burnt Amber, Honey Dew, Green Moss, Rain Water or Dark Plum. The rainbow collection brings fragrance choice to your everyday body-oil ritual.',
   },
-  'functional-herbal-tea-blends': {
-    axes:[{key:'blend',label:'Choose your blend',values:functionalTeaBlends.map(blend=>({value:blend.slug,label:blend.name,detail:blend.description}))}],
-    variants:functionalTeaVariants,
+  'herbal-tea-blends': {
+    axes:[{key:'blend',label:'Choose your blend',values:herbalTeaBlends.map(blend=>({value:blend.slug,label:blend.name,detail:blend.description}))}],
+    variants:herbalTeaVariants,
     story:'Choose from a PCOS wellness blend, a period comfort blend or a calming night-time blend. These teas are for general wellbeing and are not intended to diagnose, treat or cure any health condition; speak with a qualified health professional about personal medical concerns.',
     note:'Wellness blends are not a substitute for medical care or prescribed treatment.',
   },
@@ -306,9 +292,8 @@ const stories = {
   'baovera-therapy-hair-oil-100ml': 'Baovera Therapy Hair Oil brings a nourishing botanical ritual to wash day and the moments in between. Take a little time to care for your crown, ends and everything between.',
   'baovera-therapy-hair-oil-50ml': 'Baovera Therapy Hair Oil brings a nourishing botanical ritual to wash day and the moments in between. Take a little time to care for your crown, ends and everything between.',
   'lushwood-body-oil-50ml': 'Inspired by sun-warmed wood and a slow afternoon in the shade, this silky blend was created to leave skin soft and quietly scented.',
-  'lushwood-body-serum': 'A lightweight serum texture for the body, shown in the AfriEssence Lushwood bottle. Smooth over skin as part of your daily moisture ritual.',
   'rainbow-collection-body-oil': 'Choose a shade for the mood: Sweet Cassis, Burnt Amber, Honey Dew, Green Moss, Rain Water or Dark Plum. The rainbow collection brings fragrance choice to your everyday body-oil ritual.',
-  'functional-herbal-tea-blends': 'Choose a PCOS wellness blend, a period comfort blend or a calming night-time blend. These teas are for general wellbeing and are not intended to diagnose, treat or cure any health condition; speak with a qualified health professional about personal medical concerns.',
+  'herbal-tea-blends': 'Choose a PCOS wellness blend, a period comfort blend or a calming night-time blend. These teas are for general wellbeing and are not intended to diagnose, treat or cure any health condition; speak with a qualified health professional about personal medical concerns.',
   'designer-perfume-oils': 'Explore five fragrance profiles in compact perfume oil sizes. Names identify the scent profiles offered and do not imply affiliation with the referenced fragrance houses.',
   'all-scented-body-oils-50ml': 'Choose the fragrance that suits your mood. This collection of scented body oils turns daily moisturising into a small, personal ritual.',
   'all-scented-body-oils-30ml': 'Choose the fragrance that suits your mood. This collection of scented body oils turns daily moisturising into a small, personal ritual.',
@@ -819,17 +804,17 @@ function WellnessPage({onAdd, cartCount, onOpenBag}) {
         </div>
       </section>
 
-      <section className="functionalTeaCollection">
-        <p className="eyebrow">NEW / FUNCTIONAL TEA BLENDS</p>
+      <section className="herbalTeaCollection">
+        <p className="eyebrow">NEW / HERBAL TEA BLENDS</p>
         <h2>Find a blend<br/><i>for your moment.</i></h2>
-        <p className="functionalTeaIntro">Choose a cycle-aware or evening blend. These are general wellness teas, not treatments or a substitute for medical advice.</p>
-        <div className="functionalTeaGrid">
-          {functionalTeaVariants.map(blend => <article className="functionalTeaCard" key={blend.slug}>
+        <p className="herbalTeaIntro">Choose a cycle-aware or evening blend. These are general wellness teas, not treatments or a substitute for medical advice.</p>
+        <div className="herbalTeaGrid">
+          {herbalTeaVariants.map(blend => <article className="herbalTeaCard" key={blend.slug}>
             <img src={A(blend.img)} alt="AfriEssence loose herbal tea sachets" loading="lazy" decoding="async"/>
             <div><h3>{blend.scentName}</h3><p>{blend.desc}</p><PriceDisplay amount={blend.price}/><button className="btn dark" onClick={() => onAdd(blend)}>Add blend <Plus/></button></div>
           </article>)}
         </div>
-        <a className="textLink" href={P('/product/functional-herbal-tea-blends')}>Explore blend details <ArrowUpRight/></a>
+        <a className="textLink" href={P('/product/herbal-tea-blends')}>Explore blend details <ArrowUpRight/></a>
       </section>
 
       <section className="teaRitualSteps">

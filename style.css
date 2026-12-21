@@ -1468,25 +1468,30 @@ footer::after {
 }
 .productImg > .quick {position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:11px 14px;border:1px solid #fff8;background:#f3eee7ed;color:var(--ink);white-space:nowrap;text-transform:uppercase;font-size:9px;letter-spacing:.12em}
 .productImg > .quick:hover {transform:translateX(-50%) translateY(-2px)}
-.functionalTeaCollection {padding:100px 7vw;text-align:center;background:#eee8df}
-.functionalTeaCollection h2 {margin:0;font:400 clamp(38px,5vw,62px)/1 'Playfair Display';color:var(--holiday-pine)}
-.functionalTeaIntro {max-width:570px;margin:18px auto 38px;color:#75675b;line-height:1.7}
-.functionalTeaGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1200px;margin:0 auto 30px;text-align:left}
-.functionalTeaCard {overflow:hidden;background:#f8f4ed;border:1px solid #d8cbb9}
-.functionalTeaCard img {display:block;width:100%;height:200px;object-fit:cover}
-.functionalTeaCard>div {display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:22px}
-.functionalTeaCard h3 {margin:0;font:400 22px/1.15 'Playfair Display';color:var(--holiday-pine)}
-.functionalTeaCard p {min-height:42px;margin:0;color:#75675b;font-size:11px;line-height:1.6}
-.functionalTeaCard .btn {margin-top:4px}
-.functionalTeaCollection>.textLink {margin:0}
+.herbalTeaCollection {padding:100px 7vw;text-align:center;background:#eee8df}
+.herbalTeaCollection h2 {margin:0;font:400 clamp(38px,5vw,62px)/1 'Playfair Display';color:var(--holiday-pine)}
+.herbalTeaIntro {max-width:570px;margin:18px auto 38px;color:#75675b;line-height:1.7}
+.herbalTeaGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1200px;margin:0 auto 30px;text-align:left}
+.herbalTeaCard {overflow:hidden;background:#f8f4ed;border:1px solid #d8cbb9}
+.herbalTeaCard img {display:block;width:100%;height:200px;object-fit:cover}
+.herbalTeaCard>div {display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:22px}
+.herbalTeaCard h3 {margin:0;font:400 22px/1.15 'Playfair Display';color:var(--holiday-pine)}
+.herbalTeaCard p {min-height:42px;margin:0;color:#75675b;font-size:11px;line-height:1.6}
+.herbalTeaCard .btn {margin-top:4px}
+.herbalTeaCollection>.textLink {margin:0}
 @media(max-width:700px) {
-  .functionalTeaCollection {padding:75px 22px}
-  .functionalTeaGrid {grid-template-columns:1fr;max-width:460px}
-  .functionalTeaCard {display:grid;grid-template-columns:40% 60%;min-height:190px}
-  .functionalTeaCard img {height:100%;min-height:190px}
-  .functionalTeaCard>div {gap:8px;padding:14px 12px}
-  .functionalTeaCard h3 {font-size:18px}
-  .functionalTeaCard p {min-height:0;font-size:10px}
-  .functionalTeaCard .priceDisplay {font-size:12px}
-  .functionalTeaCard .btn {padding:10px 12px;font-size:8px}
+  .herbalTeaCollection {padding:75px 22px}
+  .herbalTeaGrid {grid-template-columns:1fr;max-width:460px}
+  .herbalTeaCard {display:grid;grid-template-columns:40% 60%;min-height:190px}
+  .herbalTeaCard img {height:100%;min-height:190px}
+  .herbalTeaCard>div {gap:8px;padding:14px 12px}
+  .herbalTeaCard h3 {font-size:18px}
+  .herbalTeaCard p {min-height:0;font-size:10px}
+  .herbalTeaCard .priceDisplay {font-size:12px}
+  .herbalTeaCard .btn {padding:10px 12px;font-size:8px}
 }
+/* Keep the new catalog photos faithful to their supplied source shots. */
+.productImg img[src*="rainbow-collection-body-oil"],
+.productPageImage img[src*="rainbow-collection-body-oil"] {object-position:center 84%}
+.productImg img[src*="designer-perfume-oils"],
+.productPageImage img[src*="designer-perfume-oils"] {object-fit:contain;background:#e7ded3}
