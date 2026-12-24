@@ -64,9 +64,18 @@ const products = [
     img: 'baovera-hair-oil-50ml-editorial-v2.jpg',
   },
   {
+    slug: 'hair-mist',
+    name: 'Hair Mist',
+    desc: 'A fine spritz of warm brown mist to refresh your hair between wash days.',
+    price: 4000,
+    isNew: true,
+    cat: 'HAIR',
+    img: 'hair-mist-editorial.jpg',
+  },
+  {
     slug: 'lushwood-body-oil-50ml',
-    name: 'Lushwood Body Oil 50ml',
-    desc: 'A softly scented body oil inspired by warm woods.',
+    name: 'Lushwood Body Serum',
+    desc: 'A body-care serum for areas of uneven-looking tone and dark spots.',
     price: 5500,
     cat: 'BODY',
     img: 'lushwood-body-oil-50ml-editorial.jpg',
@@ -162,6 +171,15 @@ const products = [
     price: 5000,
     cat: 'CLEANSING',
     img: 'black-luxe-cleanser-editorial-final.jpg',
+  },
+  {
+    slug: 'black-luxe-face-scrub',
+    name: 'Earthly Scented Face and Body Scrub',
+    desc: 'A rich brown, grain-textured face and body scrub in a clear jar.',
+    price: 4000,
+    isNew: true,
+    cat: 'CLEANSING',
+    img: 'black-luxe-face-scrub-editorial.jpg',
   },
 ];
 
@@ -291,7 +309,8 @@ const productConfigurations = {
 const stories = {
   'baovera-therapy-hair-oil-100ml': 'Baovera Therapy Hair Oil brings a nourishing botanical ritual to wash day and the moments in between. Take a little time to care for your crown, ends and everything between.',
   'baovera-therapy-hair-oil-50ml': 'Baovera Therapy Hair Oil brings a nourishing botanical ritual to wash day and the moments in between. Take a little time to care for your crown, ends and everything between.',
-  'lushwood-body-oil-50ml': 'Inspired by sun-warmed wood and a slow afternoon in the shade, this silky blend was created to leave skin soft and quietly scented.',
+  'hair-mist': 'A fine spritz of warm brown mist to refresh your hair between wash days. Keep it close for a quick, easy finishing touch in your daily hair ritual.',
+  'lushwood-body-oil-50ml': 'Lushwood Body Serum was created for people who notice hyperpigmentation, uneven-looking skin tone, or dark spots on the body and want a dedicated step in their body-care ritual. It invites gentle, consistent care for areas that deserve extra attention. Skin concerns can have many causes; patch test first and consult a qualified professional for persistent or changing spots. This cosmetic is not a medical treatment.',
   'rainbow-collection-body-oil': 'Choose a shade for the mood: Sweet Cassis, Burnt Amber, Honey Dew, Green Moss, Rain Water or Dark Plum. The rainbow collection brings fragrance choice to your everyday body-oil ritual.',
   'herbal-tea-blends': 'Choose a PCOS wellness blend, a period comfort blend or a calming night-time blend. These teas are for general wellbeing and are not intended to diagnose, treat or cure any health condition; speak with a qualified health professional about personal medical concerns.',
   'designer-perfume-oils': 'Explore five fragrance profiles in compact perfume oil sizes. Names identify the scent profiles offered and do not imply affiliation with the referenced fragrance houses.',
@@ -303,6 +322,7 @@ const stories = {
   'clear-aura-facial-oil-30ml': 'Clear Aura brings a considered, lightweight oil step to your daily facial care ritual. Apply with intention and take a moment for yourself.',
   'herbal-teas': 'A botanical infusion for a slower moment in the day. Let the warmth of a freshly brewed cup become a small, restorative ritual.',
   'black-luxe-face-body-cleanser': 'A considered black cleanser with a rich, grounding character, made to bring a little ceremony to the simplest daily wash.',
+  'black-luxe-face-scrub': 'Earthly Scented Face and Body Scrub is a warm brown, visibly grainy formula presented in a clear jar. Its texture makes it a distinct cleansing step for the face and body. Follow the product directions and avoid the eye area or broken skin.',
 };
 
 const journalArticles = [
@@ -688,13 +708,15 @@ function ProductPage({product, onAdd, cartCount, onOpenBag}) {
       <div className="productPageCopy">
         <p className="eyebrow">THE MAKING OF / AFRIESSENCE</p>
         <h1>{product.name}</h1>
-        <p className="productLead">{product.desc}, thoughtfully made for your everyday glow.</p>
+        <p className="productLead">{product.desc}{product.slug === 'lushwood-body-oil-50ml' ? '' : ', thoughtfully made for your everyday glow.'}</p>
         <p className="productPrice"><PriceDisplay amount={product.price} className="detailPrice"/></p>
         <div className="longStory">
           <h2>The story behind the product</h2>
-          <p>{stories[product.slug]}</p>
-          <p>Every detail begins with a simple question: how can a daily essential feel more considered? We chose a warm, sensory direction and brought together ingredients, texture and fragrance to create a product that feels as good in the moment as it does in your routine.</p>
-          <p>This is beauty made slowly — with intention, warmth and a respect for the small moments that make up a beautiful day.</p>
+          {product.slug === 'lushwood-body-oil-50ml' ? <p>{stories[product.slug]}</p> : <>
+            <p>{stories[product.slug]}</p>
+            <p>Every detail begins with a simple question: how can a daily essential feel more considered? We chose a warm, sensory direction and brought together ingredients, texture and fragrance to create a product that feels as good in the moment as it does in your routine.</p>
+            <p>This is beauty made slowly — with intention, warmth and a respect for the small moments that make up a beautiful day.</p>
+          </>}
         </div>
         <button className="btn dark" onClick={handleAdd}>{added ? 'Added to bag' : 'Add to bag'} <ArrowUpRight/></button>
       </div>
